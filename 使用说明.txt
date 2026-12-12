@@ -1,0 +1,57 @@
+声屿  |  YY 实时变声器
+
+「启动变声器.cmd」优先打开内嵌玻璃界面，无需连接端口。内嵌模式依赖本机 WebView2 运行时、Office 随附的 WebView2 组件和 .NET Framework 编译器。
+如果这些组件不可用，会切换到浏览器版。也可以双击「经典版.cmd」直接进入原界面，导入 HuBERT 或下载示例。
+「浏览器版.cmd」仅监听本机。保持命令窗口开启，每次启动请使用新窗口或复制控制台中的完整地址，旧书签会失效。请勿分享该地址。
+若 25 秒内页面没有连接，会自动打开经典版。浏览器失联超过 10 秒会停止音频，后台最多保留 3 分钟供重新连接。恢复后需手动开始变声。
+启动问题查看 startup.log，音频错误查看 voice-error.log。关闭程序前请先按停止。界面支持窄屏，尚未开放手机接入。
+遇到麦克风连续无数据时，实时模式会尝试同一设备的其他接口，不会自动切换到摄像头。若仍无响应，请检查 Windows 麦克风权限和 USB 连接。
+
+首次使用请双击「一键配置.cmd」。日常使用请双击「启动变声器.cmd」。
+启动器优先使用项目下的 .venv，否则使用 PATH 中的 Python。变声器不会修改 YY 文件或主动更改系统默认设备。
+
+首次配置
+
+· 如果未检测到虚拟声卡，按提示打开 VB-CABLE 安装器，确认 Windows 权限并点 Install Driver。
+  如果窗口未弹出，请右键项目中 VB-CABLE-46\VBCABLE_Setup_x64.exe，选择「以管理员身份运行」。
+  若已安装而尚未重启，可跳过安装。没有驱动也能先试听。
+· 程序会优先校验本地模型，缺少时先从魔搭下载，再尝试 Hugging Face。
+  默认下载 HuBERT 和 youzhanv2-xi.pth，共约 247 MB。已有可用的自选音色时保留自选音色。
+  提示「合成音测试通过」后，才表示模型已成功运行。这一步不录音、不外放、不向 YY 发送音频。
+· 安装驱动后请等下载结束，保存工作并重启电脑。重启后检查系统默认扬声器和麦克风是否仍是原设备。
+
+试听和接入 YY
+
+1. 选择绿联麦克风和实际使用的耳机，点击「录 4 秒试听」。明亮、低沉和机甲是离线音效。试听时先录后播，声音不落盘。
+   换一个音效或调整音高后点击「重听」，就能用同一句话对比。新录音会替换上一次录音，退出程序会清空录音。
+   戴上耳机后可点「耳机监听」体验实时变声，无需虚拟声卡。监听会降低音量，避免用外放，防止啸叫。
+2. AI 变声需要点击「下载示例」，或自行导入下面的 HuBERT 基础模型和有权使用的 RVC v1 / v2 推理音色。首次加载有预热时间。默认使用第一个说话人和自相关音高估计，不读取 .index。
+3. 若本地没有驱动安装包，可从 https://vb-audio.com/Cable/ 下载 Windows 版 VB-CABLE，完整解压、以管理员身份安装并重启。
+4. 变声器的发送设备选 CABLE Input。YY 麦克风选 CABLE Output，扬声器仍选耳机。点击「开始变声」，先在 YY 试麦，用静音确认路由。如果 YY 选择物理麦克风，变声器无法阻止原声传出。
+5. 变声器窗口按 Esc 可停止。关闭窗口也会停止输出。若有断续，请尝试稳定模式。
+
+模型下载中断或被拦截
+
+再次点「下载示例」可重试，服务器支持时会续传。若提示 ERR_BLOCKED_BY_CLIENT 或 WinError 10013，可在能访问模型站的设备上下载下面两个文件。每个文件任选一个来源即可。
+将文件原名保存在 Windows 下载目录 中，再点「下载示例」，程序会检查 SHA-256 并导入。也可分别用「导入 HuBERT」和「导入音色」选择可信文件。
+
+基础模型 pytorch_model.bin
+https://www.modelscope.cn/models/licyks/rvc-model/resolve/master/hubert/hubert_base/pytorch_model.bin
+https://huggingface.co/licyk/rvc-model/resolve/main/hubert/hubert_base/pytorch_model.bin
+
+示例音色 youzhanv2-xi.pth
+https://www.modelscope.cn/models/licyks/rvc-model/resolve/master/voices/youzhanv2-xi/youzhanv2-xi.pth
+https://huggingface.co/licyk/rvc-model/resolve/main/voices/youzhanv2-xi/youzhanv2-xi.pth
+
+备份包不含 Python、驱动与模型权重。使用的主要依赖包括 numpy、scipy、sounddevice、torch、transformers 和 tkinter。
+RVC 推理组件来自 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/tree/2.2.231006 ，许可见 infer/LICENSE。
+
+本地训练音色（桌面玻璃版和浏览器版）
+
+1. 打开「训练」，添加同一人的无伴奏录音。使用本人或有权用于训练的录音。推荐约 10 分钟干净人声。清单总时长需在 10 秒至 30 分钟之间。
+2. 录音清单保存在 recordings.json，只记录路径、修改时间和时长等信息。支持 WAV、FLAC、MP3、OGG，解码依赖 soundfile。重复路径、短于 1 秒、采样率低于 8 kHz 或无法读取的文件会被跳过。移除条目不会删除原件。换人训练前先移除旧录音。
+3. 起名后先选快速 100 步，训练期间不能同时变声。可在窗口内停止。关闭训练面板可查看主界面进度，退出程序会中断训练。当前版本不保存断点。
+4. 完成后点击「选用音色」，再点「试听 4 秒」。可在训练页切回原音色或其他训练结果。模型写入 models/trained，设置不包含录音内容。
+5. 使用固定的 youzhanv2-xi.pth、HuBERT 和 NVIDIA CUDA，按 2 秒切片，跳过短尾、静音和缺少有声音高的片段。每步抽取约 0.48 秒的有声窗口，用多尺度频谱损失更新说话人嵌入和解码器部分卷积参数。更高步数不保证更像目标，少量样本可能过拟合。
+6. 这是 RVC v2 48 kHz 轻量微调，未做完整对抗训练或生成检索索引。起始模型特征可能残留。每次从固定模型重新训练，选用其他音色只改变实时变声。请先试听再发送到 YY。
+参考 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/tree/2.2.231006/infer/modules/train

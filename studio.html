@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>声屿 · 实时变声器</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--mint:#82ffe5;--sub:#bfcee5;--line:#ffffff28}
+body{margin:0;color:#f4faff;font:14px "Segoe UI","Microsoft YaHei UI",sans-serif;background:#080e20}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 5% 8%,#11637588,transparent 48%),radial-gradient(ellipse at 90% 20%,#6132b67a,transparent 48%),radial-gradient(ellipse at 60% 112%,#154e7f88,transparent 50%),#090f23}
+main{width:min(1040px,94%);margin:auto;padding:18px 0 132px}
+header,.row,nav,footer,.tools,.spread,.meter{display:flex;align-items:center;gap:10px}
+header,.spread{justify-content:space-between}header{margin-bottom:18px}
+.logo{font-size:22px;font-weight:700;letter-spacing:2px}.logo svg{color:var(--mint);width:36px;height:36px}
+small,label,.sub{color:var(--sub);font-size:13px;letter-spacing:.3px}
+.glass,dialog{position:relative;border:1px solid var(--line);border-top-color:#ffffff50;border-radius:26px;background:linear-gradient(135deg,#d6faff1a,#b3d6ff08 60%,#d4bdff14);box-shadow:inset 1px 1px 1px #ffffff15,inset 0 -2px 3px #99c4ff09,0 18px 42px #02081833;backdrop-filter:blur(26px) saturate(140%)}
+button,select{font:inherit;color:inherit;min-height:44px;cursor:pointer;border:1px solid var(--line);border-radius:15px;background:linear-gradient(#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff12;padding:0 16px;transition:.18s}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;font-weight:550}
+button:hover:not(:disabled),select:hover{background-color:#ffffff19;border-color:#ffffff60}button:active:not(:disabled){transform:scale(.97)}
+button:disabled,select:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #b6fcff;outline-offset:3px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex:none}
+.hero{overflow:hidden;padding:22px 24px 18px;margin-bottom:16px}
+canvas{position:absolute;width:69%;right:0;top:0;height:155px;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--mint);letter-spacing:1px}
+.badge:before{content:"";width:7px;height:7px;background:currentColor;box-shadow:0 0 12px currentColor;border-radius:100%}
+h1{font-size:30px;letter-spacing:.5px;margin:8px 0 4px}h1,.badge,#model{position:relative}
+#model{display:block;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{margin-top:20px;gap:8px;position:relative}nav button{flex:1;padding:0 6px;background:#0f172c55}
+nav .selected{color:#acffef;background:linear-gradient(128deg,#5dfbd936,#60e5f51c);border-color:#84ffe798;box-shadow:inset 0 1px 4px #dbffff4a,0 0 20px #51e6ff12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{min-width:0;padding:18px 22px 22px}
+h2{font-size:17px;margin:0;display:flex;align-items:center;gap:9px}h2 svg{color:var(--mint)}
+section .spread button{color:#d0e8ff;background:none;border:none;box-shadow:none;padding:0 4px;font-size:13px}
+.field{display:block;margin-top:11px}select{display:block;margin-top:6px;width:100%;color:white;background-color:#080e233b;padding:0 10px;font-size:14px;text-overflow:ellipsis}option{background:#17233b}
+output{font:600 14px Consolas,monospace;color:var(--mint)}
+input{appearance:none;cursor:pointer;height:42px;margin:1px 0;width:100%;background:linear-gradient(90deg,#64dbed,var(--mint) var(--p),#c5dfff29 var(--p)) center / 100% 5px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:1px solid white;border-radius:50%;background:linear-gradient(160deg,white,#9cd9ea);box-shadow:0 2px 9px #050e2caa,0 0 14px #8cffff80}
+#tune label{margin-top:6px}.speed{margin-top:4px;display:flex;align-items:center;justify-content:space-between}.speed select{width:55%;margin:0}
+.meter{margin:18px 3px;color:var(--sub);font-size:12px}.meter i{height:7px;border-radius:6px;background:#ddd2;flex:1;overflow:hidden;mask-image:repeating-linear-gradient(90deg,black 0 5px,transparent 5px 7px)}.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#689aff,#69ffe5);transition:width .1s}
+footer.glass{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(1040px,94%);z-index:3;padding:14px 18px;display:block;background-color:#101c34cb;box-shadow:0 0 35px #030a2399,inset 0 1px 2px #ffffff21}
+#status{display:block;margin:0 3px 10px;overflow-wrap:anywhere;max-height:55px;overflow:auto}
+.tools button{flex:1}.tools .primary{flex:1.65}.primary{color:#052330;background:linear-gradient(125deg,#a2ffe6,#65e4ef);box-shadow:0 4px 22px #4bf6de30,inset 0 2px 3px #ffffffba}
+#stop:not(:disabled),.warn{color:#ffb8bc!important;border-color:#ff9da880}dialog{width:min(450px,94%);background-color:#101c34ed;color:white;line-height:1.9}dialog::backdrop{background:#03091e88;backdrop-filter:blur(6px)}
+[hidden]{display:none!important}
+@media(max-width:740px){
+main{padding:12px 0 206px}.grid{grid-template-columns:1fr}.hero,section{padding:14px 15px 18px;border-radius:22px}header{margin-bottom:12px}.logo small,nav svg,header button svg{display:none}button{padding:0 10px}.logo{font-size:19px}.logo svg{width:28px}nav{gap:4px}nav button{font-size:13px;padding:0 1px;border-radius:12px}canvas{width:59%;height:120px}h1{font-size:24px}
+footer.glass{bottom:max(6px,env(safe-area-inset-bottom));padding:12px}.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tools button{grid-column:span 2;padding:0 4px;font-size:13px}.tools button:nth-last-child(-n+2){grid-column:span 3}.tools svg{width:16px}.meter{gap:6px}select{font-size:16px}.row{gap:6px}}
+#checks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--mint);margin:0 5px 14px}#checks .missing{color:#ffd399}
+#route{font-size:12px;display:block;margin-top:9px;color:var(--mint)}
+#retry{min-height:32px;margin:0 0 8px}
+.meter{margin:0 2px 8px}
+main{padding-bottom:174px}
+@media(min-width:741px) and (max-height:880px){
+ main{padding-top:12px;padding-bottom:154px}header,.hero{margin-bottom:12px}
+ .hero{padding:16px 22px}nav{margin-top:14px}section{padding:12px 20px 16px}
+ .field{margin-top:7px}#checks{margin-bottom:10px}
+ footer.glass{bottom:10px;padding:10px 18px}
+}
+@media(max-width:740px){.tools #live,.tools #mute,.tools #stop{grid-column:span 3}main{padding-bottom:240px}}
+#lab{width:min(560px,96%);max-height:92dvh;overflow:auto;padding:22px;background:#13233bf7}
+#lab p{margin:8px 0;color:var(--sub);font-size:13px}
+#lab h3{font-size:14px;margin:14px 0 6px}
+#lab button{min-height:39px;padding:0 12px}
+#lab input{background:#ffffff0c;border:1px solid var(--line);border-radius:14px;padding:10px;color:white;font:inherit;min-width:0}
+#lab select{margin:0;min-width:0}
+#recordings{max-height:155px;overflow:auto}
+#recordings div{padding:3px 0;border-bottom:1px solid #ffffff14;font-size:13px}
+#recordings span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#recordings button{background:none;border:none;box-shadow:none;color:#fac0ca}
+#trainmsg,#summary{display:block;color:var(--mint);overflow-wrap:anywhere;margin:8px 0}
+#runtrain,#canceltrain{width:100%;margin-top:12px}
+#lab progress{width:100%;accent-color:var(--mint)}
+@media(max-width:420px){header button{font-size:12px;padding:0 7px}.logo{font-size:16px}#lab{padding:14px}}
+</style>
+<main>
+<header><div class="row logo"><svg viewBox="0 0 36 36" style="stroke-width:3.6"><path d="M3 16v5m6-11v16m6-22v28m6-20v13m6-17v20m6-13v6"/></svg>声屿<small>实时变声器</small></div>
+<div class="row"><button id="training">训练</button><button id="guide">接入指南</button><button id="yy" data-icon="arrow">打开 YY</button></div></header>
+<div class="hero glass"><canvas></canvas><div class="badge" id="badge">正在连接</div><h1 id="name">声屿</h1><small id="model">正在读取音色…</small><nav></nav></div>
+<div id="checks"><span>正在检查设备…</span></div>
+<div class="grid">
+<section class="glass"><div class="spread"><h2 data-icon="mic">音频设备</h2><button id="pick" data-icon="plus">导入音色</button></div>
+<label class="field">麦克风<select id="mic"></select></label>
+<label class="field">试听耳机<select id="speaker"></select></label>
+<label class="field">发送到 YY<select id="wire"></select></label><button hidden id="driver">安装 VB-CABLE</button><small id="route"></small></section>
+<section class="glass"><div class="spread"><h2 data-icon="tune">声音调节</h2><button id="reset" data-icon="reset">重置</button></div>
+<div id="tune"></div><label class="speed">RVC 处理模式<select id="speed"></select></label></section>
+</div>
+<footer class="glass"><div class="meter">输入<i><b></b></i>输出<i><b></b></i><span id="delay">处理 — ms</span></div>
+<small role="status" id="status">正在准备…</small><button id="retry" hidden>重新连接</button><div class="tools">
+<button id="preview" data-icon="mic">试听 4 秒</button><button id="replay" data-icon="reset">重听</button><button id="monitor" data-icon="phones">监听</button>
+<button id="live" class="primary" data-icon="play">开始变声</button><button hidden id="mute">静音</button><button id="stop" data-icon="stop">停止</button></div></footer>
+<dialog id="help"><h2>连接 YY 语音</h2><p>① 麦克风选择真实设备，例如绿联 USB 麦克风。试听和监听请佩戴耳机。</p><p>② 发送设备选 CABLE Input。在 YY 的音频设置中，把麦克风设为 CABLE Output，扬声器保留耳机。</p><p>③ 点击开始变声，先在 YY 试麦。若 YY 仍使用物理麦克风，本程序无法将原声静音。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
+<dialog id="lab">
+<div class="spread"><h2>训练音色</h2><button id="done">返回</button></div>
+<p>使用本人或已获授权的单人干声。建议准备 10 分钟清晰录音，避免背景音乐和混响。</p>
+<div class="spread"><h3>录音清单</h3><button id="add">＋ 添加录音</button></div>
+<small id="summary"></small><div id="recordings"></div>
+<p>支持 WAV、FLAC、MP3、OGG。移除只影响清单，原文件保留。</p>
+<h3>新音色名称与训练步数</h3>
+<div class="row"><input id="titlevoice" maxlength="32" placeholder="我的音色" aria-label="新音色名称"><select id="steps" aria-label="训练步数"><option value="100">快速 · 100 步</option><option value="500">标准 · 500 步</option><option value="1500">深入 · 1500 步</option></select></div>
+<p>每次从 youzhanv2-xi 微调，可能保留原音色。结果另存为 .pth，不覆盖已有模型。</p>
+<button class="primary" id="runtrain">开始训练</button><button id="canceltrain" hidden>停止训练</button>
+<progress hidden id="trainbar"></progress><small id="trainmsg" role="status"></small>
+<h3>可用音色</h3><div class="row"><select id="versions" aria-label="可用音色"></select><button id="applyvoice">选用音色</button></div>
+</dialog></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const icons={mic:'M8 5a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8',plus:'M5 12h14M12 5v14',reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',arrow:'M6 18 18 6M7 6h11v11',tune:'M3 7h6m4 0h8M9 4v6M3 17h11m4 0h3m-7-3v6',phones:'M3 16v-5a9 9 0 0 1 18 0v5M3 13h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z',play:'M6 4v16l13-8z',stop:'M5 5h14v14H5z',RVC:'M3 11v3m5-8v12m5-15v18m5-14v10m4-6v3',明亮:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',低沉:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',机甲:'M4 7h16v13H4zM12 3v4M8 12v2m8-2v2',原声:'M3 12q4-15 9 0t9 0'}
+function icon(n){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[n]+'"/></svg>'}
+all('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)))
+const embedded=false
+const key=location.hash.slice(1),pending=new Map()
+let seq=0
+if(embedded)window.chrome.webview.addEventListener('message',e=>{
+ const {id,data}=e.data
+ if(pending.has(id)){pending.get(id)(data);pending.delete(id)}
+})
+function nativeCall(payload){
+ return new Promise((resolve,reject)=>{
+  const id=++seq
+  const limit=setTimeout(()=>{pending.delete(id);reject(Error('桌面端未响应，请重试。'))},['pick','driver','add_audio'].includes(payload.cmd)?300000:12000)
+  pending.set(id,data=>{clearTimeout(limit);data.failure?reject(Error(data.failure)):resolve(data)})
+  window.chrome.webview.postMessage({...payload,id})
+ })
+}
+let cfg,params,presets,current={},timer,level=0,busy=false
+async function call(cmd,extra={}){
+ if(embedded)return nativeCall({cmd,...extra})
+ const r=await fetch('/api',{method:'POST',headers:{'X-Key':key},signal:AbortSignal.timeout(['pick','driver','add_audio'].includes(cmd)?300000:6500),body:JSON.stringify({cmd,...extra})})
+ if(!r.ok)throw Error('连接已断开，请重新启动变声器。')
+ const d=await r.json();if(d.failure)throw Error(d.failure);return d
+}
+function error(e){$('#status').textContent=e.message;$('#status').className='warn'}
+function offline(){
+ $('#retry').hidden=false;$('#badge').textContent='连接中断'
+ for(const el of all('.tools button,nav button,select,input,#pick,#reset'))el.disabled=true
+ error(Error('暂时无法连接，正在重试。若持续离线，请关闭窗口并重新运行启动器。'))
+}
+$('#retry').onclick=async ()=>{
+ if(!embedded)return location.reload()
+ try{render(await call('state'))}catch(e){error(e)}
+}
+function save(){clearTimeout(timer);timer=setTimeout(()=>call('save',{cfg,params}).catch(error),220)}
+function tune(){
+ all('#tune input').forEach((e,i)=>{let val=params[i];e.value=val;e.style.setProperty('--p',100*(val-e.min)/(e.max-e.min)+'%');all('output')[i].textContent=val===-75?'关闭':val+[' 半音',' %',' dB'][i]})
+}
+function choose(n,changed=true){
+ cfg.effect=n;all('nav button').forEach(b=>{b.classList.toggle('selected',b.value===n);b.setAttribute('aria-pressed',b.value===n)})
+ $('#name').textContent=n==='RVC'?'RVC 音色':n
+ if(changed){params[0]=presets[n];save()}tune()
+}
+function render(d){
+ if(!$('#retry').hidden){
+  $('#retry').hidden=true
+  for(const el of all('.tools button,input,#reset'))el.disabled=false
+ }
+ const checks=[[cfg.mic,'麦克风','未找到麦克风'],[d.model&&d.hub,'RVC 文件','缺少模型文件'],[cfg.wire,'虚拟声卡','未连接虚拟声卡'],[d.clip,'已录试听','建议先试听']]
+ const summary=checks.map(([ok,yes,no])=>ok?'<span>✓ '+yes+'</span>':'<span class="missing">○ '+no+'</span>').join('')
+ if($('#checks').innerHTML!==summary)$('#checks').innerHTML=summary
+ $('#route').textContent=!cfg.wire?'安装后重启电脑，当前可本机试听。':cfg.wire.toLowerCase().startsWith('cable input')?'YY 麦克风请选择 CABLE Output':'请在 YY 中选择对应的虚拟麦克风'
+ const finished=current.mode==='train'&&!d.mode
+ current=d;level=d.levels[0]/100
+ if($('#lab').open){
+  trainingState(d)
+  if(finished)dataset('dataset')
+ }
+ const active=!!d.mode,live=['monitor','live'].includes(d.mode)
+ $('#status').textContent=d.error||d.status;$('#status').className=d.error?'warn':''
+ $('#badge').textContent=d.muted?'已静音':({train:'训练中',monitor:'耳机监听',live:'发送到 YY',preview:'本机试听',replay:'本机重听'}[d.mode]||'待机')
+ $('#model').textContent=cfg.effect==='RVC'?(d.model||'请导入音色'): '本地音效 · '+(cfg.effect==='原声'?'不改变声音':'实时处理')
+ for(let e of all('nav button,section select,#pick,#preview,#monitor,#replay,#live,#driver'))e.disabled=active
+ $('#replay').disabled=active||!d.clip
+ const missing=!cfg.mic||(cfg.effect==='RVC'&&!d.model)
+ $('#live').disabled=active||!cfg.wire||missing
+ $('#monitor').disabled=$('#preview').disabled=active||!cfg.speaker||missing
+ $('#replay').disabled=active||!cfg.speaker||!d.clip||missing
+ $('#live').hidden=live;$('#mute').hidden=!live;$('#mute').textContent=d.muted?'恢复声音':'静音'
+ $('#stop').disabled=!active
+ all('.meter b').forEach((e,i)=>e.style.width=(d.muted?0:d.levels[i])+'%')
+ $('#delay').textContent='处理 '+(d.levels[2]?d.levels[2].toFixed(1):'—')+' ms'
+}
+async function action(cmd){
+ if(cmd==='monitor'&&!confirm('请佩戴耳机并调低音量，避免外放啸叫。开始监听吗？'))return
+ if(cmd==='live'&&cfg.effect==='原声'&&!confirm('当前为原声，确认发送吗？'))return
+ busy=true;clearTimeout(timer)
+ try{if(!['stop','mute'].includes(cmd))await call('save',{cfg,params})
+ let d=await call(cmd,{cfg,params});if(d.picked)choose('RVC');render(d)}
+ catch(e){error(e)}finally{busy=false}
+}
+let validSet=false,notice=''
+function trainingState(d){
+ const running=d.mode==='train',locked=!!d.mode
+ for(let e of all('#lab input,#lab select,#recordings button,#add,#applyvoice'))e.disabled=locked
+ $('#applyvoice').disabled=locked||!$('#versions').value
+ $('#runtrain').hidden=running
+ $('#runtrain').disabled=locked||!validSet
+ $('#canceltrain').hidden=!running
+ $('#trainbar').hidden=!running
+ const parts=d.status.match(/(\d+) \/ (\d+) 步/)
+ if(parts){$('#trainbar').max=+parts[2];$('#trainbar').value=+parts[1]}else $('#trainbar').removeAttribute('value')
+ $('#trainmsg').textContent=running?d.status:(notice||d.error||(locked?'请先停止试听或变声。':d.result?'已生成 '+d.result+'，选用后可试听。':''))
+}
+async function dataset(cmd,extra={}){
+ try{
+ const d=await call(cmd,extra)
+ const total=d.rows.reduce((x,r)=>x+r.seconds,0)
+ validSet=total>=10&&total<=1800&&d.rows.every(r=>r.ok)
+ $('#summary').textContent=d.rows.length+' 条 · '+Math.floor(total/60)+' 分 '+Math.floor(total%60)+' 秒'+(validSet?'':' · 需 10 秒至 30 分钟有效录音')
+ $('#recordings').replaceChildren()
+ for(const row of d.rows){
+  const item=document.createElement('div'),label=document.createElement('span'),btn=document.createElement('button')
+  item.className='spread';label.textContent=row.name+' · '+(row.ok?row.seconds+' 秒':'文件已变更，请重新添加')
+  label.title=label.textContent;btn.textContent='移除';btn.onclick=()=>dataset('remove_audio',{uid:row.id})
+  item.append(label,btn);$('#recordings').append(item)
+ }
+ $('#versions').replaceChildren(...d.versions.map(n=>new Option(n,n)))
+ notice=d.note
+ if(cmd==='use_voice'){
+  $('#lab').close();choose('RVC');await call('save',{cfg,params})
+ }
+ if(cmd==='train')current=d
+ render(d)
+ }catch(e){notice=e.message;$('#trainmsg').textContent=notice}
+}
+$('#training').onclick=()=>{$('#lab').showModal();dataset('dataset')}
+$('#done').onclick=()=>$('#lab').close()
+$('#add').onclick=()=>dataset('add_audio')
+$('#runtrain').onclick=()=>{if(confirm('确认使用清单中的录音进行本地微调？'))dataset('train',{name:$('#titlevoice').value,steps:$('#steps').value})}
+$('#canceltrain').onclick=()=>action('stop')
+$('#applyvoice').onclick=()=>dataset('use_voice',{version:$('#versions').value})
+async function init(){
+ const d=await call('init');({cfg,params,presets}=d)
+ for(const [k,opts] of Object.entries(d.options)){
+ let el=$('#'+k);for(const o of opts)el.add(new Option(o,o));el.value=cfg[k];el.onchange=()=>{cfg[k]=el.value;save()}}
+ if(!cfg.wire){$('#wire').parentElement.hidden=true;$('#driver').hidden=false}
+ for(let n of ['RVC','明亮','低沉','机甲','原声']){
+ let b=document.createElement('button');b.value=n;b.innerHTML=icon(n)+n;b.onclick=()=>choose(n);$('nav').append(b)}
+ ;[['音高',-12,12],['音量',0,180],['噪声门限',-75,-20]].forEach(([n,min,max],i)=>{
+ $('#tune').insertAdjacentHTML('beforeend','<label class="spread" for="s'+i+'">'+n+'<output></output></label><input type="range" id="s'+i+'" min="'+min+'" max="'+max+'">')
+ $('#s'+i).oninput=e=>{params[i]=+e.target.value;tune();save()}})
+ choose(cfg.effect,false);render(d)
+ $('#guide').onclick=()=>$('dialog').showModal()
+ $('#reset').onclick=()=>{params=[presets[cfg.effect],90,-56];tune();save()}
+ for(let c of ['preview','monitor','live','stop','mute','replay','pick','driver','yy'])$('#'+c).onclick=()=>action(c)
+ document.onkeydown=e=>{if(e.key==='Escape'&&current.mode&&!$('dialog[open]'))action('stop')}
+ if(!embedded)window.onpagehide=()=>fetch('/api',{method:'POST',headers:{'X-Key':key},body:'{"cmd":"close"}',keepalive:true}).catch(()=>{})
+ async function poll(){try{if(!busy){let state=await call('state');if(!busy)render(state)}}catch(e){offline()}finally{setTimeout(poll,current.mode?130:700)}}poll()
+}
+init().catch(()=>{offline();setTimeout(()=>{if(!cfg&&!embedded)location.reload()},4500)})
+const canvas=$('canvas'),ctx=canvas.getContext('2d')
+let last=0
+function wave(t){
+ requestAnimationFrame(wave);if(t-last<48)return;last=t
+ let w=canvas.clientWidth,h=canvas.clientHeight
+ if(canvas.width!==2*w||canvas.height!==2*h){canvas.width=w*2;canvas.height=h*2}
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h)
+ let g=ctx.createLinearGradient(0,0,w,0);['#26a5ff','#67ffef','#89c8ff','#c291ff','#ffafe5'].forEach((c,i)=>g.addColorStop(i/4,c))
+ ctx.strokeStyle=g;ctx.globalCompositeOperation='lighter'
+ let a=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/1500
+ for(let j=0;j<46;j++){
+ ctx.globalAlpha=.07+.36*Math.pow(Math.cos(j*.14),12);ctx.beginPath()
+ for(let x=0;x<=w+3;x+=3){let u=x/w,k=j/46
+ let y=h*(.47+(.22+.1*level)*Math.sin(u*10+a+k*3)*Math.sin(u*3.14)+.115*Math.cos(u*16-a*.6-k*4)+.14*(k-.5))
+ ctx.lineTo(x,y)}ctx.stroke()}
+}
+requestAnimationFrame(wave)
+</script></html>
