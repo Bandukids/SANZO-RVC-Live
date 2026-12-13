@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<title>SANZO-RVC-Live</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--orange:#ff9a60;--soft:#b9c9e5;--line:#c9deff30;--blue:#93beff}
+body{margin:0;background:#080e19;color:#f0f6ff;font:14px system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 10% 13%,#16468b9c,transparent 49%),radial-gradient(ellipse at 100% 13%,#99513369,transparent 42%),radial-gradient(ellipse at 58% 99%,#15387587,transparent 53%),#080e19}
+main{width:min(100%,660px);margin:auto;padding:12px 15px 180px}
+.row,header,.spread,.brand,.tools,nav,.slider{display:flex;align-items:center;gap:8px}
+header,.spread{justify-content:space-between}header{margin-bottom:13px}.brand{font-weight:800;font-size:21px;letter-spacing:2px}
+.brand svg{background:#0d1c39a8;border-radius:11px;box-shadow:inset 0 1px 2px #b8d6ff66}
+.brand small{letter-spacing:.5px;font-weight:500;font-size:12px}
+small,p{color:var(--soft);font-size:13px;line-height:1.6}p{margin:7px 0}
+.glass,dialog{background:linear-gradient(125deg,#d1e7ff14,#6483ad07 65%,#c3dcff12),#10203b83;border-radius:24px;border:1px solid var(--line);border-top-color:#d8e8ff62;box-shadow:inset 1px 1px 3px #fff1,inset 0 -3px 12px #78abff12,0 13px 36px #0002;backdrop-filter:blur(25px) saturate(150%);-webkit-backdrop-filter:blur(25px) saturate(150%);padding:16px;margin-bottom:13px}
+button{color:inherit;font:600 14px system-ui;border:1px solid var(--line);min-height:46px;padding:0 13px;border-radius:16px;background:linear-gradient(#ffffff10,#ffffff03),#0e19344d;box-shadow:inset 0 1px 1px #fff1;cursor:pointer}
+button:disabled{opacity:.42}button:active:not(:disabled){transform:scale(.965)}
+#about,#reset{font-size:13px;color:#dceaff;border-radius:24px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#20559977,#21396244 56%,#c066383d)}
+.hero:before,.hero:after{position:absolute;content:"";width:128%;height:115%;border-radius:50%;transform:rotate(-28deg);pointer-events:none}
+.hero:before{top:-53%;left:5%;box-shadow:inset 0 -3px 6px #b6dfff44,inset 0 -36px 50px #297aff3a}
+.hero:after{bottom:-56%;right:-30%;box-shadow:inset 0 2px 6px #ffe7ba50,inset 0 30px 58px #fa833232}
+canvas{width:74%;height:140px;position:absolute;right:0;top:0;mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.hero>*:not(canvas){position:relative;z-index:1}
+#badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 10px;background:#102b538c;border:1px solid #ffffff26;border-radius:16px;color:#bddaff}
+#badge:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 10px currentColor}
+#badge.on{color:#ffb281}
+h1{font-size:28px;letter-spacing:.3px;margin:11px 0 1px}#sub{max-width:76%;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+nav{gap:5px;margin-top:18px}nav button{flex:1;font-size:13px;padding:0 1px;border-radius:13px;white-space:nowrap;background:#0b172c80}
+[aria-pressed=true]{background:linear-gradient(135deg,#ffa46355,#f97b362b);border-color:#ffb781ba;color:#ffe3cf;box-shadow:inset 0 1px 4px #fff5,0 4px 20px #ef722121}
+h2{font-size:16px;margin:0}.tiny{font-size:12px;color:var(--blue)}
+#voice{max-width:100%;overflow-wrap:anywhere;display:block}
+#reset,#remove{color:var(--blue);border:none;background:none;box-shadow:none;padding:0 2px}
+.slider label{flex:0 0 36px;color:var(--soft)}
+.slider output{font-size:13px;text-align:right;color:var(--blue);min-width:61px;font-variant-numeric:tabular-nums}
+input{min-width:30px;width:100%;margin:0;appearance:none;height:48px;background:linear-gradient(90deg,#417dff,#9ac4ff var(--pos),#ffffff27 var(--pos)) center / 100% 5px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:23px;height:23px;background:linear-gradient(130deg,white,#86b3fe);border:1px solid #fff;border-radius:50%;box-shadow:0 1px 12px #176bff99}
+#clip{font-variant-numeric:tabular-nums;color:#ffba8f}
+#modelInfo{color:#b5c8ed}#remove{color:#ffb9b2}
+footer.glass{position:fixed;z-index:4;bottom:0;left:50%;transform:translateX(-50%);width:min(96%,640px);margin-bottom:7px;padding:13px;background:linear-gradient(119deg,#1b3455ed,#101d34f5 60%,#352a29ee)}
+#track{height:5px;overflow:hidden;background:#ffffff17;border-radius:12px}
+#level{height:100%;background:linear-gradient(90deg,#568dfc,#a4d9ff,#ff9558);width:0;transition:width .08s}
+#msg{display:block;min-height:24px;margin:7px 1px;overflow-wrap:anywhere}
+.tools button{flex:1;padding:0 6px;min-height:49px}
+.hot{background:linear-gradient(154deg,#ffc086,#ff9155 51%,#fa7630);box-shadow:inset 0 2px 4px #ffffffa1,0 4px 21px #fa82372e;color:#2e1609}
+#stop{background:#73323290;border-color:#ffac9d;color:#ffe4df}
+#clear{border:none;box-shadow:none;background:none;color:var(--soft);padding:0}
+dialog{position:fixed;inset:0;margin:auto;background:#111f38fa;max-width:min(92%,450px);max-height:90vh;overflow:auto;color:white;border-radius:24px;line-height:1.7}
+dialog::backdrop{background:#010817aa;backdrop-filter:blur(7px)}
+dialog button{width:100%;margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:355px){.brand small{display:none}main{padding:9px 9px 178px}nav button{font-size:12px}.tools{gap:4px}.tools button{font-size:12px}}
+@media(max-height:480px){footer.glass{position:static;transform:none;margin:auto}main{padding-bottom:10px}}
+</style></head>
+<body>
+<main>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 32 32"><path d="M7 19v-6m6 12V7m6 15V10m6 9v-6" stroke="#ff925b" stroke-width="3" stroke-linecap="round"/></svg>SANZO<small>RVC Live</small></div><button id="about">使用说明</button></header>
+<div class="glass hero"><canvas aria-hidden="true"></canvas>
+<span id="badge">本机待机</span><h1 id="title">明亮</h1><small id="sub">轻快透亮 · 本地效果</small>
+<nav aria-label="变声效果"><button data-id="bright" aria-pressed="true">明亮</button><button data-id="deep">低沉</button><button data-id="robot">机甲</button><button data-id="raw">原声</button><button data-id="rvc">RVC</button></nav>
+</div>
+<section class="glass">
+<div class="spread"><h2>声音调节</h2><button id="reset">重置</button></div>
+<div class="slider"><label for="pitch">音高</label><input type="range" id="pitch" min="-12" max="12" value="4"><output id="note"></output></div>
+<div class="slider"><label for="gain">音量</label><input type="range" id="gain" min="0" max="150" value="90"><output id="volume"></output></div>
+</section>
+<section class="glass">
+<div class="spread"><h2>我的录音</h2><span id="clip">0.0 / 30 秒</span></div>
+<p id="tip">录音只保留在内存中。录好后可反复切换音色。</p>
+<div class="spread"><button id="clear" disabled>清空</button><button id="save" disabled>导出 WAV ↗</button></div>
+</section>
+<section class="glass">
+<div class="spread"><h2>RVC 音色</h2><span class="tiny">本地推理</span></div>
+<p id="voice">尚未导入</p><p id="modelInfo">请使用 SANZO 电脑端转换的 .onnx 模型。手机无需训练。</p>
+<div class="spread"><button id="remove" hidden>移除</button><button id="import">＋ 导入音色</button></div>
+</section>
+</main>
+<footer class="glass"><div id="track"><div id="level"></div></div>
+<small id="msg" role="status">正在准备…</small>
+<div class="tools"><button id="record" class="hot">● 录音</button><button id="play" disabled>▶ 试听</button><button id="monitor">耳机监听</button><button hidden id="stop">停止</button></div>
+</footer>
+<dialog id="help"><h2>如何用手机变声</h2>
+<p>1. 选择音色，点击录音，允许使用麦克风。说完后点完成，最长 30 秒。切换音色再试听，可用同一段话进行对比。</p>
+<p>2. 导出 WAV 保存变声后的音频。新录音会替换旧录音，退出应用会清空未保存的内容。</p>
+<p>3. 实时监听请连接耳机，优先使用有线耳机。RVC 需要本机算力，延迟较高，卡顿时可先录音再处理。</p>
+<p>4. RVC 仅接受用本项目导出的 v2 48 kHz 模型。导入时会在本机检查新模型，成功后替换之前的副本。只使用可信、获授权的声音。</p>
+<p>本应用不会接管其他应用的麦克风。手机 YY 通话不能直接使用这里的变声输出。</p><button class="hot" id="close">知道了</button></dialog>
+<script>
+const $=id=>document.getElementById(id), tabs=Array.from(document.querySelectorAll('nav button'))
+const effects={bright:[4,'轻快透亮 · 本地效果'],deep:[-4,'厚实低音 · 本地效果'],robot:[-2,'金属质感 · 本地效果'],raw:[0,'保留原音高'],rvc:[0,'AI 音色 · 本机处理']}
+let preset='bright',state={mode:'idle',seconds:0,level:0,progress:0,model:'',text:'准备中'}
+function sliders(){
+ for(const id of ['gain','pitch']){
+  const e=$(id)
+  e.style.setProperty('--pos',100*(e.value-e.min)/(e.max-e.min)+'%')
+ }
+ $('note').textContent=(+$('pitch').value>0?'+':'')+$('pitch').value+' 半音'
+ $('volume').textContent=$('gain').value+'%'
+}
+function update(d){
+ state=d
+ const busy=d.mode!=='idle',missing=preset==='rvc'&&!d.model
+ $('badge').textContent=({idle:'本机待机',play:'试听中',record:'正在录音',monitor:'耳机监听',import:'检查音色',remove:'移除中',save:'正在导出'})[d.mode]
+ $('badge').classList.toggle('on',busy)
+ $('msg').textContent=missing&&!busy&&d.text==='先录一段话，再切换音色试听。'?'请先导入 RVC 音色，或使用本地效果。':d.text
+ $('voice').textContent=d.model||'尚未导入'
+ $('clip').textContent=d.mode==='record'?(d.progress*.3).toFixed(1)+' / 30 秒':d.seconds.toFixed(1)+' / 30 秒'
+ $('tip').textContent=d.seconds?'录音已就绪。切换音色可对比，重新录音将替换本段。':'录音只保留在内存中。录好后可反复切换音色。'
+ $('level').style.width=(d.level||d.progress)+'%'
+ for(const el of [...tabs,$('pitch'),$('gain'),$('reset'),$('import'),$('remove')])el.disabled=busy
+ $('pitch').disabled=busy||preset==='raw'
+ $('remove').hidden=!d.model
+ $('save').disabled=busy||missing||!d.seconds
+ $('clear').disabled=busy||!d.seconds
+ $('record').hidden=$('monitor').hidden=$('play').hidden=busy
+ $('record').classList.toggle('hot',!d.seconds)
+ $('play').classList.toggle('hot',!!d.seconds)
+ $('play').disabled=missing||!d.seconds
+ $('monitor').disabled=missing
+ $('stop').hidden=!busy
+ $('stop').textContent=d.mode==='record'?'完成录音':'停止'
+}
+window.update=update
+function send(cmd){window.Sanzo.send(cmd,preset,+$('pitch').value,+$('gain').value)}
+for(const cmd of ['record','monitor','play','save','clear','import','stop','remove'])$(cmd).onclick=()=>send(cmd)
+for(const tab of tabs)tab.onclick=()=>{
+ preset=tab.dataset.id
+ tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)))
+ $('title').textContent=tab.textContent
+ $('sub').textContent=effects[preset][1]
+ $('pitch').value=effects[preset][0]
+ sliders();update(state)
+ if(preset==='rvc'&&!state.model)$('import').scrollIntoView({behavior:'smooth',block:'center'})
+}
+$('reset').onclick=()=>{$('pitch').value=effects[preset][0];$('gain').value=90;sliders()}
+$('gain').oninput=$('pitch').oninput=sliders
+$('about').onclick=()=>$('help').showModal()
+$('close').onclick=()=>$('help').close()
+sliders()
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+let last=-1000
+function wave(t){
+ requestAnimationFrame(wave)
+ if(document.hidden||t-last<(state.level?60:150))return
+ last=t
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(canvas.width!==2*w||canvas.height!==2*h){canvas.width=2*w;canvas.height=2*h}
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h)
+ const g=ctx.createLinearGradient(0,0,w,0)
+ ;['#1856c9','#438dff','#c4e6ff','#ff925b','#ff6124'].forEach((c,i)=>g.addColorStop(i/4,c))
+ ctx.strokeStyle=g;ctx.globalCompositeOperation='lighter'
+ const a=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/2000
+ for(let j=0;j<28;j++){
+  ctx.globalAlpha=.075+.49*Math.pow(Math.cos(j*.22),16);ctx.beginPath()
+  for(let x=0;x<=w+3;x+=3){
+   const u=x/w,k=j/28
+   ctx.lineTo(x,h*(.47+(.17+.0012*state.level)*Math.sin(u*11+a*.62+k*3.2)*Math.sin(u*3.14)+.10*Math.cos(u*17-a*.38-k*4)+.14*(k-.5)))
+  }
+  ctx.stroke()
+ }
+}
+requestAnimationFrame(wave)
+</script></body></html>
