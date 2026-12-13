@@ -59,11 +59,19 @@ jobs:
         run: |
           set -eu
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           if [ ! -w /dev/kvm ]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
           image='system-images;android-35;google_apis;x86_64'
           sdkmanager --install "emulator" "$image" > "$RUNNER_TEMP/sdk.log" || { tail -c 1200 "$RUNNER_TEMP/sdk.log"; exit 1; }
-          echo no | avdmanager create avd --force --name sanzo --package "$image" --device pixel_5
-          emulator -avd sanzo -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -no-metrics > "$RUNNER_TEMP/boot.log" 2>&1 &
+          echo no | avdmanager create avd --force --name sanzo --package "$image" --device pixel_5 --path "$ANDROID_AVD_HOME/sanzo.avd"
+          test -s "$ANDROID_AVD_HOME/sanzo.avd/config.ini"
+          if [ ! -s "$ANDROID_AVD_HOME/sanzo.ini" ]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s/sanzo.avd\ntarget=android-35\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/sanzo.ini"
+          fi
+          emulator -list-avds
+          emulator -avd sanzo -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot -no-metrics > "$RUNNER_TEMP/boot.log" 2>&1 &
           pid=$!
           trap 'adb emu kill || true' EXIT
           for i in {1..100}; do
