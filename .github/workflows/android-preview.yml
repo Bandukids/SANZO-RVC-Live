@@ -80,6 +80,8 @@ jobs:
             sleep 2
           done
           adb shell input keyevent 82
+          adb shell wm size 720x1280
+          adb shell wm density 320
           gradle --no-daemon --console plain connectedDebugAndroidTest || {
             adb logcat -d -s TestRunner:E AndroidRuntime:E | tail -100
             exit 1

@@ -42,10 +42,18 @@ public class PreviewTest {
             until(screen,"$('monitor').disabled && $('play').disabled && !$('import').disabled");
             js(screen,"document.querySelector('[data-id=deep]').click()");
             until(screen,"$('pitch').value==='-4' && !$('record').disabled");
-            js(screen,"$('record').click()");
-            until(screen,"state.mode==='record' && state.progress>0 && !$('stop').hidden");
-            js(screen,"$('stop').click()");
-            until(screen,"state.mode==='idle' && !$('record').hidden");
+            // Headless audio devices may deliver a whole silent clip between two polls.
+            // Observe all native updates, including the initial record state and final result.
+            js(screen,"window.sawRecord=false; window.finishedByUI=false;"+
+                "const originalUpdate=window.update; window.update=d=>{originalUpdate(d);"+
+                "if(d.mode==='record'&&!$('stop').hidden){window.sawRecord=true;"+
+                "if(d.progress>=4&&!window.finishedByUI){window.finishedByUI=true;$('stop').click()}}};"+
+                "$('record').click()");
+            until(screen,"window.sawRecord && state.mode==='idle' && !$('record').hidden && $('stop').hidden");
+            // The silence-specific error requires a successful AudioRecord read of >= 0.5 s.
+            // A permission failure, broken recorder, or empty short read must fail the test.
+            until(screen,"(state.seconds===0 && state.text.startsWith('没有收到声音') && $('play').disabled) || "+
+                "(state.seconds>=0.5 && !$('play').disabled && (window.finishedByUI || state.seconds===30))");
         }
     }
 
