@@ -1,0 +1,46 @@
+name: Android preview
+on:
+  push:
+    branches: [android-preview]
+    paths: ['android/**', '.github/workflows/android-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+      - name: Resolve mobile runtime
+        working-directory: android
+        run: gradle --no-daemon --console plain :app:dependencies --configuration debugRuntimeClasspath
+      - name: Run unit tests and build debug APK
+        if: hashFiles('android/app/src/main/AndroidManifest.xml') != ''
+        working-directory: android
+        run: gradle --no-daemon --console plain testDebugUnitTest assembleDebug
+      - name: Check APK
+        if: hashFiles('android/app/src/main/AndroidManifest.xml') != ''
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          cp "$apk" SANZO-RVC-Live-Android.apk
+          sha256sum SANZO-RVC-Live-Android.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('android/app/src/main/AndroidManifest.xml') != ''
+        with:
+          name: SANZO-RVC-Live-Android
+          if-no-files-found: error
+          path: |
+            SANZO-RVC-Live-Android.apk
+            SHA256SUMS
