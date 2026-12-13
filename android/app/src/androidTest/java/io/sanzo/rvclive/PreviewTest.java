@@ -1,0 +1,69 @@
+package io.sanzo.rvclive;
+
+import android.Manifest;
+import android.content.Context;
+import android.os.SystemClock;
+import android.webkit.WebView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.rule.GrantPermissionRule;
+import java.io.*;
+import java.nio.file.*;
+import java.util.concurrent.*;
+import org.junit.*;
+import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
+
+@RunWith(AndroidJUnit4.class)
+public class PreviewTest {
+    @Rule public GrantPermissionRule microphone = GrantPermissionRule.grant(Manifest.permission.RECORD_AUDIO);
+
+    private String js(ActivityScenario<MainActivity> screen, String expression) throws Exception {
+        BlockingQueue<String> value=new ArrayBlockingQueue<>(1);
+        screen.onActivity(a->{
+            WebView w=a.findViewById(android.R.id.custom);
+            w.evaluateJavascript(expression,s->value.offer(String.valueOf(s)));
+        });
+        return value.poll(5, TimeUnit.SECONDS);
+    }
+    private void until(ActivityScenario<MainActivity> screen, String condition) throws Exception {
+        for(int i=0;i<100;i++) {
+            if("true".equals(js(screen,condition)))return;
+            SystemClock.sleep(100);
+        }
+        fail(condition+" / "+js(screen,"document.body.innerText"));
+    }
+    @Test public void offlineControlsAndMicrophone() throws Exception {
+        try(ActivityScenario<MainActivity> screen=ActivityScenario.launch(MainActivity.class)) {
+            until(screen,"typeof window.update==='function' && typeof window.Sanzo.send==='function'");
+            until(screen,"document.body.scrollWidth<=innerWidth && state.mode==='idle'");
+            js(screen,"document.querySelector('[data-id=rvc]').click()");
+            until(screen,"$('monitor').disabled && $('play').disabled && !$('import').disabled");
+            js(screen,"document.querySelector('[data-id=deep]').click()");
+            until(screen,"$('pitch').value==='-4' && !$('record').disabled");
+            js(screen,"$('record').click()");
+            until(screen,"state.mode==='record' && state.progress>0 && !$('stop').hidden");
+            js(screen,"$('stop').click()");
+            until(screen,"state.mode==='idle' && !$('record').hidden");
+        }
+    }
+
+    @Test public void syntheticInference() throws Exception {
+        Context test=InstrumentationRegistry.getInstrumentation().getContext();
+        Context app=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        File file=new File(app.getCacheDir(),"signal.onnx");
+        try(InputStream input=test.getAssets().open("signal.onnx")){
+            Files.copy(input,file.toPath(),StandardCopyOption.REPLACE_EXISTING);
+            try(MobileVoice graph=new MobileVoice(file)){
+                graph.test();
+                short[] x=new short[MobileVoice.BLOCK];
+                java.util.Arrays.fill(x,(short)1200);
+                short[] y=graph.render(x,new float[MobileVoice.FADE],0,0.5);
+                assertEquals(MobileVoice.HOP,y.length);
+                assertEquals(600,y[4800],2);
+                assertEquals(0,y[0]);
+            }
+        }finally{file.delete();}
+    }
+}

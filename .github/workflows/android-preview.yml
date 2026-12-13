@@ -22,25 +22,48 @@ jobs:
         with:
           gradle-version: '8.9'
           cache-disabled: true
-      - name: Resolve mobile runtime
-        working-directory: android
-        run: gradle --no-daemon --console plain :app:dependencies --configuration debugRuntimeClasspath
       - name: Run unit tests and build debug APK
-        if: hashFiles('android/app/src/main/AndroidManifest.xml') != ''
         working-directory: android
         run: gradle --no-daemon --console plain testDebugUnitTest assembleDebug
       - name: Check APK
-        if: hashFiles('android/app/src/main/AndroidManifest.xml') != ''
         run: |
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
+          unzip -l "$apk" | grep -E 'lib/(arm64-v8a|x86_64)/libonnxruntime.so'
+          if unzip -Z1 "$apk" | grep -E '\.(pth|onnx|wav|index)$'; then exit 1; fi
           cp "$apk" SANZO-RVC-Live-Android.apk
-          sha256sum SANZO-RVC-Live-Android.apk > SHA256SUMS
+          sha256sum SANZO-RVC-Live-Android.apk | tee SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: hashFiles('android/app/src/main/AndroidManifest.xml') != ''
         with:
           name: SANZO-RVC-Live-Android
           if-no-files-found: error
           path: |
             SANZO-RVC-Live-Android.apk
             SHA256SUMS
+      - name: Exercise the Android app on an API 35 emulator
+        working-directory: android
+        timeout-minutes: 10
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/signal-env"
+          "$RUNNER_TEMP/signal-env/bin/pip" install --quiet onnx==1.20.1
+          "$RUNNER_TEMP/signal-env/bin/python" tests/make_signal.py
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          if [ ! -w /dev/kvm ]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          image='system-images;android-35;google_apis;x86_64'
+          sdkmanager --install "emulator" "$image" > "$RUNNER_TEMP/sdk.log" || { tail -c 1200 "$RUNNER_TEMP/sdk.log"; exit 1; }
+          echo no | avdmanager create avd --force --name sanzo --package "$image" --device pixel_5
+          emulator -avd sanzo -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics > "$RUNNER_TEMP/boot.log" 2>&1 &
+          pid=$!
+          trap 'adb emu kill || true' EXIT
+          for i in {1..100}; do
+            if ! kill -0 "$pid"; then tail -n 30 "$RUNNER_TEMP/boot.log"; exit 1; fi
+            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+            sleep 2
+          done
+          adb shell input keyevent 82
+          gradle --no-daemon --console plain connectedDebugAndroidTest || {
+            adb logcat -d -s TestRunner:E AndroidRuntime:E | tail -100
+            exit 1
+          }

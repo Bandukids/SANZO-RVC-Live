@@ -47,6 +47,7 @@ public final class MainActivity extends Activity {
         model=new File(getFilesDir(),"voice.onnx");
         if(model.isFile())modelName=getPreferences(0).getString("voice","本地音色");
         web=new WebView(this);
+        web.setId(android.R.id.custom);
         FrameLayout frame=new FrameLayout(this);
         frame.setBackgroundColor(Color.rgb(8,14,25));
         frame.addView(web);
@@ -237,7 +238,17 @@ public final class MainActivity extends Activity {
             .setBufferSizeInBytes(Math.max(min*2,monitor&&effect.equals("rvc")?RATE*2:7680)).build();
         try{
             if(monitor)track.setVolume(.22f);
-            track.play();return track;
+            track.play();
+            if(monitor){
+                // A new stream may not have a route until the first write. Send only silence.
+                short[] silence=new short[960];
+                for(int i=0;i<15 && !cancel && track.getRoutedDevice()==null;i++){
+                    if(track.write(silence,0,silence.length,AudioTrack.WRITE_BLOCKING)<=0)throw new IOException();
+                    Thread.sleep(15);
+                }
+                requireHeadphones(track);
+            }
+            return track;
         }catch(Exception e){track.release();throw e;}
     }
     private int read(AudioRecord mic,short[] buf,int off,int len) throws IOException {
@@ -245,12 +256,13 @@ public final class MainActivity extends Activity {
         if(n<=0)throw new UserError("麦克风读取中断。");
         return n;
     }
-    private void write(AudioTrack player,short[] buf,int n,boolean monitor) throws IOException{
+    private void requireHeadphones(AudioTrack player) throws UserError {
+        AudioDeviceInfo route=player.getRoutedDevice();
+        if(route==null||!headphones(route.getType()))throw new UserError("输出没有连接耳机，监听已停止。");
+    }
+    private void write(AudioTrack player,short[] buf,int n) throws IOException{
         for(int i=0;i<n&&!cancel;){
-            if(monitor){
-                AudioDeviceInfo route=player.getRoutedDevice();
-                if(route==null||!headphones(route.getType()))throw new UserError("输出没有连接耳机，监听已停止。");
-            }
+            requireHeadphones(player);
             int count=player.write(buf,i,Math.min(n-i,1920),AudioTrack.WRITE_BLOCKING);
             if(count<=0)throw new IOException();
             i+=count;
@@ -331,7 +343,7 @@ public final class MainActivity extends Activity {
                 while(!cancel){
                     if(!neural){
                         int n=read(mic,b,0,b.length);
-                        meter(b,n);fx.apply(b,n,effect,pitch,gain/100.0);write(player,b,n,true);
+                        meter(b,n);fx.apply(b,n,effect,pitch,gain/100.0);write(player,b,n);
                     } else {
                         System.arraycopy(b,MobileVoice.HOP,b,0,RATE-MobileVoice.HOP);
                         for(int k=RATE-MobileVoice.HOP;k<RATE&&!cancel;){
@@ -342,7 +354,7 @@ public final class MainActivity extends Activity {
                         short[] y=voice.render(b,tail,pitch,gain/100.0);
                         slow=SystemClock.elapsedRealtime()-start>800?slow+1:0;
                         if(slow>=2)throw new UserError("手机处理速度不足，请使用录音后变声。");
-                        meter(y,y.length);write(player,y,y.length,true);
+                        meter(y,y.length);write(player,y,y.length);
                     }
                 }
             }finally{player.release();}
