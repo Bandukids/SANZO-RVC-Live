@@ -44,6 +44,8 @@ main{padding:12px 0 206px}.grid{grid-template-columns:1fr}.hero,section{padding:
 footer.glass{bottom:max(6px,env(safe-area-inset-bottom));padding:12px}.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tools button{grid-column:span 2;padding:0 4px;font-size:13px}.tools button:nth-last-child(-n+2){grid-column:span 3}.tools svg{width:16px}.meter{gap:6px}select{font-size:16px}.row{gap:6px}}
 #checks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--mint);margin:0 5px 14px}#checks .missing{color:#ffd399}
 #route{font-size:12px;display:block;margin-top:9px;color:var(--mint)}
+#refresh{color:var(--mint)}
+@media(max-width:390px){#routing svg,#refresh svg{display:none}}
 #retry{min-height:32px;margin:0 0 8px}
 .meter{margin:0 2px 8px}
 main{padding-bottom:174px}
@@ -106,6 +108,52 @@ dialog,#lab{background-color:#0e192ceb}dialog::backdrop{backdrop-filter:blur(9px
 }
 @media(max-width:370px){.logo svg,.tools svg{display:none}header button{padding:0 7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#voices,#enginePanel{width:min(540px,96%);padding:20px;max-height:90dvh;overflow:auto}
+#voices p,#enginePanel p{font-size:13px;line-height:1.65;overflow-wrap:anywhere;color:var(--sub)}
+#voices button,#enginePanel button,.switches button{min-height:36px;padding:0 12px;font-size:13px}
+.switches{gap:6px;margin:10px 0;display:flex;flex-wrap:wrap}
+.switches button{flex:1;padding:0 7px;border-radius:12px}
+.switches [aria-pressed=true]{background:#37629f60;color:#e6f2ff;border-color:#8dbcff99}
+#pitchPresets{margin:0 0 7px}
+#pitchPresets button{min-height:30px;font-size:12px}
+#voiceList{max-height:47dvh;overflow:auto;scrollbar-width:thin;gap:5px;padding-right:3px}
+#voiceList button{justify-content:space-between;min-height:54px;border-radius:14px}
+#voiceList span{display:block;min-width:0;line-height:1.55}
+#voiceList small{display:block;font-size:11px}
+#voiceList b{font-size:12px;font-weight:500;color:#ffc397;white-space:nowrap}
+#filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#filters button{padding:0 3px}
+@media(max-width:430px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#voiceSearch{cursor:text;margin:0 0 10px;padding:0 13px;border:1px solid var(--line);border-radius:12px;color:inherit;background:#08152f80;font:inherit;height:38px}
+#voiceSearch::placeholder{color:var(--sub)}
+#voiceList .installed b{color:#a4e7d6}
+#voiceList .empty{display:block;text-align:center;padding:22px 0}
+#libmsg,#engmsg{margin:8px 0;color:var(--mint);min-height:20px}
+#libmsg.warn,#engmsg.warn{color:#ffb8bc}
+#enginePanel .spread{display:flex;gap:9px}#enginePanel select{margin:4px 0;max-width:58%}
+#enginePanel label{color:white}#enginePanel .field{margin:18px 0 4px}
+#enginePanel #applyengine,#resumeRow{margin-top:14px;width:100%}
+#indexFile{overflow-wrap:anywhere}#strength{display:block}
+#lab .row>*{flex:1}#lab .row>button{flex:0 0 auto}
+#lab #resumeRow{display:flex;gap:9px;align-items:center}
+#lab #resume{appearance:auto;width:17px;height:17px;accent-color:var(--orange)}
+@media(max-width:420px){#voices,#enginePanel{padding:14px}#voices button{padding:0 8px}}
+#name{max-width:57%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#model{max-width:68%}
+.feedback{display:flex;align-items:center;margin:0 3px 10px;gap:8px}
+.feedback #status{margin:0;flex:1;min-width:0}
+#gateFix{font-size:12px;min-height:32px;color:#ffcfab;border-color:#ffae7666;padding:0 10px}
+#delay{font-variant-numeric:tabular-nums;white-space:nowrap}
+#delay.tight{color:#ffc095}
+#compare{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:#d3e2ff;cursor:pointer}
+#compare input{appearance:auto;accent-color:var(--orange);width:16px;height:16px}
+@media(max-width:740px){
+ #name{max-width:76%}#model{max-width:88%}.feedback{margin-bottom:8px}
+ canvas{mask-image:linear-gradient(90deg,transparent 10%,#0004 42%,#000 78%)}
+ #name,#model{text-shadow:0 1px 5px #0b162a}
+ main{padding-bottom:270px}
+}
+@media(max-width:480px){.feedback{flex-wrap:wrap;gap:4px}.feedback #status{flex-basis:100%}#gateFix{min-height:30px}}
 </style>
 <main>
 <header>
@@ -116,18 +164,35 @@ dialog,#lab{background-color:#0e192ceb}dialog::backdrop{backdrop-filter:blur(9px
 <h1 id="name">SANZO-RVC-Live</h1><small id="model">正在读取音色…</small><nav aria-label="声音模式"></nav></div>
 <div id="checks"><span>正在检查设备…</span></div>
 <div class="grid">
-<section class="glass"><div class="spread"><h2 data-icon="mic">音频设备</h2><button id="routing" data-icon="arrow">系统声音</button></div>
+<section class="glass"><div class="spread"><h2 data-icon="mic">音频设备</h2><div class="row"><button id="refresh" data-icon="reset">刷新设备</button><button id="routing" data-icon="arrow">系统声音</button></div></div>
 <label class="field">麦克风<select id="mic"></select></label>
 <label class="field">试听耳机<select id="speaker"></select></label>
 <label class="field">发送到 YY<select id="wire"></select></label><button hidden id="driver">安装 VB-CABLE</button><small id="route"></small></section>
-<section class="glass"><div class="spread"><h2 data-icon="tune">声音调节</h2><button id="reset" data-icon="reset">重置</button></div>
-<div id="tune"></div><label class="speed">RVC 处理模式<select id="speed"></select></label></section>
+<section class="glass"><div class="spread"><h2 data-icon="tune">声音调节</h2><div class="row"><button id="engineBtn">音高与索引</button><button id="reset" data-icon="reset">重置</button></div></div>
+<div id="pitchPresets" class="switches" aria-label="音高预设"><button data-pitch="8">男转女 +8</button><button data-pitch="0">原调</button><button data-pitch="-8">女转男 −8</button></div>
+<div id="tune"></div><label class="speed" title="显示每块音频的时长。极速适合有余量的显卡，声音断续时请选均衡或稳定。">RVC 处理模式<select id="speed"></select></label></section>
 </div>
-<footer class="glass"><div class="meter">输入<i><b></b></i>输出<i><b></b></i><span id="delay">处理 — ms</span></div>
-<small role="status" id="status">正在准备…</small><button id="retry" hidden>重新连接</button><div class="tools">
+<footer class="glass"><div class="meter">输入<i><b></b></i>输出<i><b></b></i><span id="delay" title="实时显示单块处理耗时与音频块时长。实际延迟还包括设备缓冲和模型前瞻。">处理 — ms</span></div>
+<div class="feedback"><small role="status" id="status">正在准备…</small><button id="gateFix" hidden></button><button id="retry" hidden>重新连接</button></div><div class="tools">
 <button id="preview" data-icon="mic">试听 4 秒</button><button id="replay" data-icon="reset">重听</button><button id="monitor" data-icon="phones">耳机监听</button>
 <button id="live" class="primary" data-icon="play">发送到 YY</button><button hidden id="mute">静音</button><button id="stop" data-icon="stop">停止</button></div></footer>
-<dialog id="voices"><div class="spread"><h2 data-icon="library">音色库</h2><button id="closeLib">返回</button></div><p>选择示例或已训练的音色。切换后可用同一段录音重听。</p><div id="voiceList"></div><p id="libmsg" role="status"></p></dialog>
+<dialog id="voices"><div class="spread"><h2 data-icon="library">音色库</h2><div class="row"><button id="refreshVoices" data-icon="reset">刷新音色</button><button id="closeLib">返回</button></div></div>
+<div id="filters" class="switches"><button>本地</button><button>女声</button><button>男声</button><button>原神</button><button>MyGO</button><button>示例</button></div>
+<p id="libraryHelp"></p>
+<input hidden type="search" id="voiceSearch" maxlength="100" aria-label="搜索音色">
+<label id="compare" hidden><input type="checkbox" id="autoReplay">选用后自动重听上次录音（仅本机）</label>
+<div id="voiceList"></div>
+<p id="libmsg" role="status"></p><button id="cancelDownload" hidden>停止下载</button></dialog>
+<dialog id="enginePanel"><div class="spread"><h2 data-icon="tune">音高与索引</h2><button id="engineBack">返回</button></div>
+<label class="spread field">音高提取<select id="method"><option>自动</option><option>RMVPE</option><option>自相关</option></select></label>
+<p>自动模式在 CUDA 和模型就绪时使用 RMVPE。设备负载较高时可改用自相关。</p>
+<button id="getPitch">下载 RMVPE · 181 MB</button>
+<label class="spread field" for="strength">索引强度<output id="strengthLabel"></output></label>
+<input type="range" min="0" max="100" step="5" id="strength">
+<p id="indexFile"></p>
+<div class="row"><button id="pickIndex">选择索引</button><button id="clearIndex">恢复自动匹配</button></div>
+<p>音色仍像原声时，先确认已匹配索引，再试 70% 并重听。若咬字变模糊，可调低强度。设为 0 可关闭检索。</p>
+<small id="engmsg" role="status"></small><button id="applyengine" class="primary">保存设置</button></dialog>
 <dialog id="help"><h2>连接 YY 语音</h2><p>① 麦克风选择真实设备，例如绿联 USB 麦克风。试听和监听请佩戴耳机。</p><p>② 发送设备选 CABLE Input。在 YY 的音频设置中，把麦克风设为 CABLE Output，扬声器保留耳机。</p><p>③ 点击发送到 YY，先在 YY 试麦。若 YY 仍使用物理麦克风，本程序无法将原声静音。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
 <dialog id="lab">
 <div class="spread"><h2>训练音色</h2><button id="done">返回</button></div>
@@ -135,9 +200,11 @@ dialog,#lab{background-color:#0e192ceb}dialog::backdrop{backdrop-filter:blur(9px
 <div class="spread"><h3>录音清单</h3><button id="add">＋ 添加录音</button></div>
 <small id="summary"></small><div id="recordings"></div>
 <p>支持 WAV、FLAC、MP3、OGG。移除只影响清单，原文件保留。</p>
-<h3>新音色名称与训练步数</h3>
+<h3>训练方式</h3>
+<div class="switches" id="methods"><button aria-pressed="true">轻量微调</button><button aria-pressed="false">完整训练 · v2</button></div>
 <div class="row"><input id="titlevoice" maxlength="32" placeholder="我的音色" aria-label="新音色名称"><select id="steps" aria-label="训练步数"><option value="100">快速 · 100 步</option><option value="500">标准 · 500 步</option><option value="1500">深入 · 1500 步</option></select></div>
-<p>每次从 youzhanv2-xi 微调，可能保留原音色。结果另存为 .pth，不覆盖已有模型。</p>
+<label id="resumeRow" hidden><input type="checkbox" id="resume">从同名断点继续训练到所选总轮数</label>
+<p id="trainhint">从 youzhanv2-xi 微调，可能保留原音色。结果另存为 .pth。</p>
 <button class="primary" id="runtrain">开始训练</button><button id="canceltrain" hidden>停止训练</button>
 <progress hidden id="trainbar"></progress><small id="trainmsg" role="status"></small>
 <h3>可用音色</h3><div class="row"><select id="versions" aria-label="可用音色"></select><button id="applyvoice">选用音色</button></div>
@@ -157,22 +224,24 @@ if(embedded)window.chrome.webview.addEventListener('message',e=>{
 function nativeCall(payload){
  return new Promise((resolve,reject)=>{
   const id=++seq
-  const limit=setTimeout(()=>{pending.delete(id);reject(Error('桌面端未响应，请重试。'))},['pick','driver','add_audio'].includes(payload.cmd)?300000:12000)
+  const limit=setTimeout(()=>{pending.delete(id);reject(Error('桌面端未响应，请重试。'))},['pick','pick_index','driver','add_audio'].includes(payload.cmd)?300000:12000)
   pending.set(id,data=>{clearTimeout(limit);data.failure?reject(Error(data.failure)):resolve(data)})
   window.chrome.webview.postMessage({...payload,id})
  })
 }
-let cfg,params,presets,current={},timer,level=0,busy=false,warning="",warningUntil=0
+let cfg,params,presets,block_ms,current={},timer,level=0,busy=false,warning="",warningUntil=0
 async function call(cmd,extra={}){
  if(embedded)return nativeCall({cmd,...extra})
- const r=await fetch('/api',{method:'POST',headers:{'X-Key':key},signal:AbortSignal.timeout(['pick','driver','add_audio'].includes(cmd)?300000:6500),body:JSON.stringify({cmd,...extra})})
+ const r=await fetch('/api',{method:'POST',headers:{'X-Key':key},signal:AbortSignal.timeout(['pick','pick_index','driver','add_audio'].includes(cmd)?300000:6500),body:JSON.stringify({cmd,...extra})})
  if(!r.ok)throw Error('连接已断开，请重新启动变声器。')
  const d=await r.json();if(d.failure)throw Error(d.failure);return d
 }
 function error(e){warning=e.message;warningUntil=Date.now()+5500;$('#status').textContent=e.message;$('#status').className='warn'}
 function offline(){
  $('#retry').hidden=false;$('#badge').textContent='连接中断'
- for(const el of all('.tools button,nav button,select,input,#pick,#library,#reset'))el.disabled=true
+ $('#gateFix').hidden=true
+ level=0;requestWave()
+ for(const el of all('.tools button,nav button,select,input,#pick,#library,#reset,#refresh'))el.disabled=true
  error(Error('暂时无法连接，正在重试。若持续离线，请关闭窗口并重新运行启动器。'))
 }
 $('#retry').onclick=async ()=>{
@@ -181,13 +250,14 @@ $('#retry').onclick=async ()=>{
 }
 function save(){clearTimeout(timer);timer=setTimeout(()=>call('save',{cfg,params}).catch(error),220)}
 function tune(){
+ all('#pitchPresets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pitch===params[0]))
  all('#tune input').forEach((e,i)=>{let val=params[i];e.value=val;e.style.setProperty('--p',100*(val-e.min)/(e.max-e.min)+'%');all('output')[i].textContent=val===-75?'关闭':val+[' 半音',' %',' dB'][i]})
 }
 function choose(n,changed=true){
  cfg.effect=n;all('nav button').forEach(b=>{b.classList.toggle('selected',b.value===n);b.setAttribute('aria-pressed',b.value===n)})
- $('#name').textContent=n==='RVC'?'RVC 音色':n
  if(changed){params[0]=presets[n];save()}tune()
  $('#speed').parentElement.hidden=n!=='RVC'
+ $('#pitchPresets').hidden=$('#engineBtn').hidden=n!=='RVC'
  if(current.levels)render(current)
 }
 function render(d){
@@ -195,39 +265,64 @@ function render(d){
   $('#retry').hidden=true;warningUntil=0
   for(const el of all('.tools button,input,#reset'))el.disabled=false
  }
- const checks=[[cfg.mic,'麦克风','未找到麦克风'],...(cfg.effect==='RVC'?[[d.model&&d.hub,'RVC 文件',!d.model?'请导入音色':'缺少 HuBERT']]:[]),[cfg.wire,'虚拟声卡','未连接虚拟声卡'],[d.clip,'可重听','尚未试听']]
+ const checks=[[cfg.mic,'麦克风','未找到麦克风'],[cfg.speaker,'试听耳机','未选耳机'],...(cfg.effect==='RVC'?[[d.model&&d.hub,'RVC 文件',!d.model?'请导入音色':'缺少 HuBERT']]:[]),[cfg.wire,'虚拟声卡','未连接虚拟声卡'],[d.clip,'可重听','尚未试听']]
  const summary=checks.map(([ok,yes,no])=>ok?'<span>✓ '+yes+'</span>':'<span class="missing">○ '+no+'</span>').join('')
  if($('#checks').innerHTML!==summary)$('#checks').innerHTML=summary
- $('#route').textContent=!cfg.wire?'安装后重启电脑，当前可本机试听。':cfg.wire.toLowerCase().startsWith('cable input')?'YY 麦克风请选择 CABLE Output':'请在 YY 中选择对应的虚拟麦克风'
- const finished=current.mode==='train'&&!d.mode
- current=d;level=d.levels[0]/100
+ $('#route').textContent=!cfg.wire?($('#wire').options.length?'请选择发送到 YY 的虚拟声卡。':'安装后请刷新设备，当前可本机试听。'):cfg.wire.toLowerCase().startsWith('cable input')?'YY 麦克风请选择 CABLE Output':'请在 YY 中选择对应的虚拟麦克风'
+ const finished=current.mode==='train'&&!d.mode,downloaded=current.mode==='download'&&!d.mode
+ const modeChanged=current.mode!==d.mode
+ current=d
+ if(modeChanged)wakePoll()
+ if($('#voices').open||$('#enginePanel').open)downloadState(d,downloaded)
  if($('#lab').open){
   trainingState(d)
   if(finished)dataset('dataset')
  }
  const active=!!d.mode,live=['monitor','live'].includes(d.mode)
  const issue=Date.now()<warningUntil?warning:d.error
- const tip=!cfg.mic?'请连接麦克风后重新启动。':cfg.effect==='RVC'&&!d.model?'请导入音色，或切换本地音效试听。':cfg.effect==='原声'?'原声模式不会改变声音。':!cfg.wire?'未连接虚拟声卡，仍可戴耳机试听。':d.status
+ const tip=cfg.effect==='RVC'&&!d.model?(d.missing_voice?'找不到「'+d.missing_voice+'」，请重新选择音色。':'请导入音色，或切换本地音效试听。'):
+  !cfg.mic?'请选择麦克风，未列出时请点击「刷新设备」。':!cfg.speaker?'请选择试听耳机，未列出时请点击「刷新设备」。':
+  cfg.effect==='原声'?'原声模式不会改变声音。':d.status
  $('#status').textContent=issue||(active?d.status:tip);$('#status').className=issue?'warn':''
+ const fix=$('#gateFix')
+ fix.hidden=active||!d.clip||!cfg.speaker||cfg.effect!=='RVC'||!d.gate_hint||issue!==d.error||params[2]<=d.gate_hint
+ if(!fix.hidden)fix.textContent='调至 '+d.gate_hint+' dB 并重听'
  $('#badge').classList.toggle('active',active&&!d.muted)
  $('#badge').classList.toggle('muted',d.muted)
- $('#model').title=d.model||''
  $('#training').disabled=active&&d.mode!=='train'
  $('#training').lastChild.nodeValue=d.mode==='train'?'查看训练':'训练'
  $('#live').title=cfg.wire?'输出至 '+cfg.wire:'需要虚拟声卡'
  $('#replay').title=d.clip?'用当前设置重新处理上一段录音':'先录一段试听'
  $('#stop').title='停止当前操作 (Esc)'
- $('#badge').textContent=d.muted?'已静音':({train:'训练中',monitor:'耳机监听',live:'发送到 YY',preview:'本机试听',replay:'本机重听'}[d.mode]||'待机')
- $('#model').textContent=cfg.effect==='RVC'?(d.model||'请导入音色'): '本地音效 · '+(cfg.effect==='原声'?'不改变声音':'实时处理')
- for(let e of all('nav button,section select,#pick,#library,#preview,#monitor,#replay,#live,#driver'))e.disabled=active
+ $('#badge').textContent=d.muted?'已静音':({download:'下载中',train:'训练中',monitor:'耳机监听',live:'发送到 YY',preview:'本机试听',replay:'本机重听'}[d.mode]||'待机')
+ const rvc=cfg.effect==='RVC'
+ $('#name').textContent=rvc?(d.model.replace(/\.(pth|pt)$/i,'')||'RVC 音色'):cfg.effect
+ $('#name').title=rvc?d.model:cfg.effect
+ const index=!d.strength?'索引关闭':d.index?'索引 '+d.strength+'%':'未匹配索引'
+ $('#model').textContent=rvc?(d.model?d.engine||('RVC · 音高'+d.method+' · '+index):(d.missing_voice?'文件缺失 · '+d.missing_voice:'请导入音色')):'本地音效 · '+(cfg.effect==='原声'?'不改变声音':'实时处理')
+ $('#model').title=rvc&&d.model?[d.model,$('#model').textContent,d.index].filter(Boolean).join(' · '):$('#model').textContent
+ for(let e of all('nav button,section select,#pick,#engineBtn,#preview,#monitor,#replay,#live,#driver,#refresh'))e.disabled=active
+ $('#refresh').title=active?'停止当前操作后可刷新设备':'插拔耳机或麦克风后，重新读取系统设备'
+ for(const k of ['mic','speaker','wire'])if(!$('#'+k).options.length)$('#'+k).disabled=true
+ $('#library').disabled=active&&d.mode!=='download'
   const missing=!cfg.mic||(cfg.effect==='RVC'&&!d.model)
  $('#live').disabled=active||!cfg.wire||missing
  $('#monitor').disabled=$('#preview').disabled=active||!cfg.speaker||missing
- $('#replay').disabled=active||!cfg.speaker||!d.clip||missing
+ $('#replay').disabled=active||!cfg.speaker||!d.clip||(cfg.effect==='RVC'&&!d.model)
  $('#live').hidden=live;$('#mute').hidden=!live;$('#mute').textContent=d.muted?'恢复声音':'静音'
  $('#stop').disabled=!active
+ meters(d)
+}
+function meters(d){
+ const [input,output,cost]=d.levels
+ const next=d.muted?0:Math.max(input,output)/100
+ if(next!==level){level=next;requestWave()}
  all('.meter b').forEach((e,i)=>e.style.width=(d.muted?0:d.levels[i])+'%')
- $('#delay').textContent='处理 '+(d.levels[2]?d.levels[2].toFixed(1):'—')+' ms'
+ const live=d.mode==='live'||d.mode==='monitor'
+ const budget=cfg.effect==='RVC'?block_ms[cfg.speed]:20
+ const delay=$('#delay')
+ delay.classList.toggle('tight',live&&cost>budget*.85)
+ delay.textContent='处理 '+(cost?cost.toFixed(1):'—')+(live?' / '+budget:'')+' ms'
 }
 async function action(cmd){
  if(busy&&cmd!=='stop')return
@@ -236,14 +331,14 @@ async function action(cmd){
  if(cmd==='live'&&cfg.effect==='原声'&&!confirm('当前为原声，确认发送吗？'))return
  busy=true
  if(!['stop','mute'].includes(cmd))clearTimeout(timer)
- try{if(!['stop','mute'].includes(cmd))await call('save',{cfg,params})
- let d=await call(cmd,{cfg,params});if(d.picked)choose('RVC');render(d)}
+ try{if(['pick','driver','yy'].includes(cmd))await call('save',{cfg,params})
+ let d=await call(cmd,{cfg,params});if(d.picked){choose('RVC',cfg.effect!=='RVC');await call('save',{cfg,params})}render(d)}
  catch(e){error(e)}finally{busy=false}
 }
 let validSet=false,notice=''
 function trainingState(d){
  const running=d.mode==='train',locked=!!d.mode
- for(let e of all('#lab input,#lab select,#recordings button,#add,#applyvoice'))e.disabled=locked
+ for(let e of all('#lab input,#lab select,#recordings button,#add,#applyvoice,#methods button'))e.disabled=locked
  $('#applyvoice').disabled=locked||!$('#versions').value
  $('#runtrain').hidden=running
  $('#runtrain').disabled=locked||!validSet
@@ -251,7 +346,7 @@ function trainingState(d){
  $('#trainbar').hidden=!running
  const parts=d.status.match(/(\d+) \/ (\d+) 步/)
  if(parts){$('#trainbar').max=+parts[2];$('#trainbar').value=+parts[1]}else $('#trainbar').removeAttribute('value')
- $('#trainmsg').textContent=running?d.status:(notice||d.error||(locked?'请先停止试听或变声。':d.result?'已生成 '+d.result+'，选用后可试听。':''))
+ $('#trainmsg').textContent=running?d.status:(notice||d.error||(locked?'请先停止试听或变声。':d.result?'已生成 '+d.result+'，选用后可试听。':d.status.startsWith('训练已停止')?d.status:''))
 }
 async function dataset(cmd,extra={}){
  try{
@@ -267,9 +362,10 @@ async function dataset(cmd,extra={}){
   item.append(label,btn);$('#recordings').append(item)
  }
  $('#versions').replaceChildren(...d.versions.map(n=>new Option(n,n)))
+ if(d.versions.includes(d.result))$('#versions').value=d.result
  notice=d.note
  if(cmd==='use_voice'){
-  $('#lab').close();choose('RVC');await call('save',{cfg,params})
+  $('#lab').close();choose('RVC',cfg.effect!=='RVC');await call('save',{cfg,params})
  }
  if(cmd==='train')current=d
  render(d)
@@ -278,72 +374,263 @@ async function dataset(cmd,extra={}){
 $('#training').onclick=()=>{$('#lab').showModal();dataset('dataset')}
 $('#done').onclick=()=>$('#lab').close()
 $('#add').onclick=()=>dataset('add_audio')
-$('#runtrain').onclick=()=>{if(confirm('确认使用清单中的录音进行本地微调？'))dataset('train',{name:$('#titlevoice').value,steps:$('#steps').value})}
+let full=false
+all('#methods button').forEach((b,i)=>b.onclick=()=>{
+ full=i===1
+ all('#methods button').forEach(e=>e.setAttribute('aria-pressed',e===b))
+ $('#resumeRow').hidden=!full
+ $('#steps').setAttribute('aria-label',full?'目标轮数':'训练步数')
+ $('#steps').replaceChildren(...(full?[1,5,20,50,100,200]:[100,500,1500]).map(n=>new Option(n+(full?' 轮':' 步'),n)))
+ $('#trainhint').textContent=full?'从 48 kHz 底模训练生成器和判别器，导出音色和索引。首次按需下载约 400 MB，断点约占 1.3 GB。停止后等保存完成再退出。':'从 youzhanv2-xi 微调，可能保留原音色。结果另存为 .pth。'
+})
+$('#runtrain').onclick=()=>{if(confirm('确认使用清单中的录音进行本地'+(full?'完整训练':'微调')+'？'))dataset('train',{name:$('#titlevoice').value,steps:$('#steps').value,method:full?'full':'quick',resume:full&&$('#resume').checked})}
 $('#canceltrain').onclick=()=>action('stop')
 $('#applyvoice').onclick=()=>dataset('use_voice',{version:$('#versions').value})
-async function init(){
- const d=await call('init');({cfg,params,presets}=d)
+let category='本地',online=[],local=[],scanning=false
+function message(el,text,bad=false){el.textContent=text;el.classList.toggle('warn',bad)}
+async function download(name){
+ if(current.mode)return
+ const el=$('#voices').open?$('#libmsg'):$('#engmsg')
+ try{
+  const d=await call('download',{name})
+  render(d)
+  if(!d.mode)downloadState(d,true)
+ }catch(e){message(el,e.message,true)}
+}
+function downloadState(d,finished){
+ const loading=d.mode==='download'
+ $('#refreshVoices').disabled=scanning||!!d.mode
+ for(const e of all('#voiceList button'))e.disabled=scanning||!!d.mode
+ for(const e of all('#enginePanel button:not(#engineBack),#method,#strength'))e.disabled=loading
+ $('#cancelDownload').hidden=!loading
+ $('#getPitch').hidden=d.rmvpe
+ if(loading||finished){
+  const el=$('#voices').open?$('#libmsg'):$('#engmsg')
+  message(el,d.error||d.status,!!d.error)
+  if(finished&&$('#voices').open)readLibrary()
+ }
+}
+async function switchVoice(version){
+ if(busy||current.mode)return
+ busy=true
+ let replay=false
+ try{
+  clearTimeout(timer)
+  const d=await call('use_voice',{version})
+  choose('RVC',cfg.effect!=='RVC')
+  await call('save',{cfg,params});render(d);$('#voices').close()
+  replay=d.clip&&cfg.speaker&&$('#autoReplay').checked
+ }catch(e){message($('#libmsg'),e.message,true)}finally{busy=false}
+ if(replay)await action('replay')
+}
+function listVoices(){
+ const list=$('#voiceList')
+ list.replaceChildren()
+ all('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===category))
+ const genshin=category==='原神',mygo=category==='MyGO',roles=online.filter(r=>r.category===category)
+ const input=$('#voiceSearch')
+ input.hidden=false
+ input.placeholder=genshin?'搜索角色，例如芙宁娜、钟离、维莱特':category==='本地'?'搜索本地音色或文件夹':'搜索本分类音色'
+ const search=input.hidden?'':input.value.trim().toLowerCase()
+ const installed=roles.filter(r=>r.ready).length+' / '+roles.length
+ $('#libraryHelp').textContent=mygo?
+  'MyGO!!!!! · 已安装 '+installed+' · Wanlau 提供。长崎爽世有两个版本，可用同一句录音重听对比。':genshin?
+  '日语配音 · 已安装 '+installed+' · ArkanDash 提供。下载后自动解压并匹配索引，请确认使用权限。':
+  category==='本地'?'本地共 '+local.length+' 个音色。将可信的 .pth 或 .pt 放入 models/library 或其子文件夹，点击「刷新音色」。同名 .index 会自动匹配。':'来自 Hugging Face，下载时校验文件。请确认拥有使用权限，示例仅供研究。'
+ function item(title,subtitle,action,fn,selected,installed=false){
+  const b=document.createElement('button'),s=document.createElement('span'),small=document.createElement('small'),label=document.createElement('b')
+  small.textContent=subtitle;s.append(title,small);label.textContent=action
+  b.classList.toggle('selected',!!selected);b.disabled=scanning||!!current.mode
+  b.classList.toggle('installed',installed&&!selected)
+  b.append(s,label);b.onclick=fn;list.append(b)
+ }
+ if(category==='本地'){
+  for(const file of local){
+   if(search&&!(file.folder+'/'+file.name).toLowerCase().includes(search))continue
+   const chosen=file.selected&&cfg.effect==='RVC'
+   const desc=[file.custom?'自行添加':'',file.folder,file.index?'已匹配 '+file.index:'无索引'].filter(Boolean).join(' · ')
+   item(file.name.replace(/\.(pth|pt)$/i,''),desc,chosen?'使用中':'选用',()=>switchVoice(file.version),chosen,file.custom)
+  }
+  if(!search&&!local.some(f=>f.version==='youzhanv2-xi.pth'))item('youzhanv2-xi','HuBERT 与示例音色','下载',()=>download('demo'))
+ }else for(const row of (genshin?roles.sort((a,b)=>Number(b.ready)-Number(a.ready)):online)){
+  const group=row.category||(row.name.startsWith('男声-')?'男声':row.name.startsWith('女声-')||row.name==='maobailing_rvc'?'女声':'示例')
+  if(category!==group)continue
+  if(search&&!(row.name+' '+row.slug).toLowerCase().includes(search))continue
+  const title=row.name.replace(/^([男女]声|原神|MyGO)-/,'')
+  const detail=mygo?row.slug+' · RVC v2 · 带索引':genshin?'v2 · '+row.rate.replace('k',' kHz')+' · '+row.epochs+' 轮 · 带索引':row.source+' · '+(row.paired?'音色和索引':'仅音色')
+  const chosen=row.ready&&local.some(f=>f.selected&&f.version===row.name+'.pth')&&cfg.effect==='RVC'
+  const action=chosen?'使用中':row.ready?'选用':(row.voice?'补全 ':'下载 ')+Math.ceil(row.size/1e6)+' MB'
+  item(title,detail,action,()=>row.ready?switchVoice(row.name+'.pth'):download(row.name),chosen,row.ready)
+ }
+ if(search&&!list.childElementCount){
+  const msg=document.createElement('small');msg.className='empty';msg.textContent='没有找到匹配的音色';list.append(msg)
+ }
+}
+async function readLibrary(refresh=false){
+ if(scanning)return
+ scanning=true
+ $('#refreshVoices').disabled=true
+ if(refresh){
+  category='本地';$('#voiceSearch').value=''
+  message($('#libmsg'),'正在扫描本地音色…')
+  for(const b of all('#voiceList button'))b.disabled=true
+ }
+ try{
+  const voices=await call('catalog')
+  local=voices.local;online=voices.catalog
+  scanning=false
+  listVoices()
+  $('#voiceList').scrollTop=0
+  if(refresh)message($('#libmsg'),'已刷新 · 本地 '+local.length+' 个，其中自行添加 '+local.filter(f=>f.custom).length+' 个。')
+ }catch(e){message($('#libmsg'),e.message,true)}
+ finally{scanning=false;downloadState(current,false)}
+}
+$('#refreshVoices').onclick=()=>readLibrary(true)
+$('#voiceSearch').oninput=()=>{listVoices();$('#voiceList').scrollTop=0}
+all('#filters button').forEach(b=>b.onclick=()=>{category=b.textContent;$('#voiceSearch').value='';listVoices();$('#voiceList').scrollTop=0})
+$('#cancelDownload').onclick=()=>action('stop')
+$('#engineBtn').onclick=()=>{
+ $('#method').value=current.method;$('#strength').value=current.strength
+ $('#strength').oninput();showIndex(current);message($('#engmsg'),'')
+ $('#enginePanel').showModal();downloadState(current,false)
+}
+function showIndex(d){
+ $('#indexFile').textContent=d.index?'当前索引 · '+d.index:'当前音色未配索引，按原特征推理。'
+ $('#clearIndex').hidden=!d.manual
+}
+$('#engineBack').onclick=()=>$('#enginePanel').close()
+$('#getPitch').onclick=()=>download('RMVPE')
+$('#strength').oninput=()=>{
+ const s=$('#strength')
+ s.style.setProperty('--p',s.value+'%'); $('#strengthLabel').textContent=+s.value?s.value+'%':'关闭'
+}
+async function updateEngine(cmd){
+ try{
+  const d=await call(cmd,{method:$('#method').value,strength:+$('#strength').value})
+  render(d);showIndex(d)
+  if(cmd==='engine')$('#enginePanel').close()
+ }catch(e){message($('#engmsg'),e.message,true)}
+}
+$('#applyengine').onclick=()=>updateEngine('engine')
+$('#pickIndex').onclick=()=>{if(confirm('只选择与当前音色配套且来源可信的 .index 文件。选择后立即绑定，继续吗？'))updateEngine('pick_index')}
+$('#clearIndex').onclick=()=>updateEngine('clear_index')
+all('#pitchPresets button').forEach(b=>b.onclick=()=>{params[0]=+b.dataset.pitch;tune();save()})
+function showOptions(d){
  for(const [k,opts] of Object.entries(d.options)){
- let el=$('#'+k);for(const o of opts)el.add(new Option(o,o));el.value=cfg[k];el.onchange=()=>{cfg[k]=el.value;save();render(current)}}
- if(!cfg.wire){$('#wire').parentElement.hidden=true;$('#driver').hidden=false}
+  const el=$('#'+k)
+  el.replaceChildren(...opts.map(o=>new Option(k==='speed'?o+' · '+d.block_ms[o]+' ms':o,o)))
+  cfg[k]=d.cfg[k]
+  if(!cfg[k]&&opts.length){
+   const blank=new Option('请选择设备','')
+   blank.disabled=true;el.prepend(blank)
+  }
+  el.value=cfg[k];el.onchange=()=>{
+   if(k==='speaker')$('#autoReplay').checked=false
+   cfg[k]=el.value;save();render(current)
+  }
+ }
+ $('#wire').parentElement.hidden=!d.options.wire.length
+ $('#driver').hidden=!!d.options.wire.length
+}
+async function refreshDevices(){
+ if(busy||current.mode)return
+ busy=true;clearTimeout(timer);warningUntil=0
+ $('#status').textContent='正在刷新音频设备…'
+ for(const el of all('#refresh,section select,.tools button'))el.disabled=true
+ try{
+  await call('save',{cfg,params})
+  const d=await call('refresh')
+  showOptions(d);render(d)
+ }catch(e){error(e);render(current)}finally{busy=false}
+}
+async function init(){
+ const d=await call('init');({cfg,params,presets,block_ms}=d)
+ showOptions(d)
+ $('#refresh').onclick=refreshDevices
  for(let n of ['RVC','明亮','低沉','机甲','原声']){
  let b=document.createElement('button');b.value=n;b.innerHTML=icon(n)+n;b.onclick=()=>choose(n);$('nav').append(b)}
  ;[['音高',-12,12],['音量',0,180],['噪声门限',-75,-20]].forEach(([n,min,max],i)=>{
  $('#tune').insertAdjacentHTML('beforeend','<label class="spread" for="s'+i+'">'+n+'<output></output></label><input type="range" id="s'+i+'" min="'+min+'" max="'+max+'">')
- $('#s'+i).oninput=e=>{params[i]=+e.target.value;tune();save()}})
+ $('#s'+i).oninput=e=>{params[i]=+e.target.value;tune();save();if(i===2)$('#gateFix').hidden=true}})
  choose(cfg.effect,false);render(d)
  $('#guide').onclick=()=>$('#help').showModal()
  $('#routing').onclick=()=>call('sound_settings').catch(error)
  $('#closeLib').onclick=()=>$('#voices').close()
- $('#library').onclick=async()=>{
+ $('#library').onclick=()=>{
+  category='本地'
+  $('#compare').hidden=!current.clip||!cfg.speaker
+  $('#voiceSearch').value=''
+  message($('#libmsg'),'')
+  $('#voiceList').replaceChildren()
   $('#voices').showModal()
-  const list=$('#voiceList'),msg=$('#libmsg')
-  list.replaceChildren();msg.textContent='正在读取音色…'
-  try{
-   const data=await call('dataset')
-   msg.textContent=data.versions.length?'':'还没有可用音色。请先导入模型或完成训练。'
-   for(const version of data.versions){
-    const b=document.createElement('button')
-    b.textContent=version
-    if(version===data.model&&cfg.effect==='RVC')b.className='selected'
-    b.onclick=async()=>{
-     try{
-      clearTimeout(timer)
-      const selected=await call('use_voice',{version})
-      choose('RVC');await call('save',{cfg,params});render(selected)
-      $('#voices').close()
-     }catch(e){msg.textContent=e.message}
-    }
-    list.append(b)
-   }
-  }catch(e){msg.textContent=e.message}
+  downloadState(current,false)
+  readLibrary()
  }
  all('#tune input').forEach((el,i)=>{
   el.title='双击恢复默认值'
   el.ondblclick=()=>{params[i]=[presets[cfg.effect],90,-56][i];tune();save()}
  })
  $('#reset').onclick=()=>{params=[presets[cfg.effect],90,-56];tune();save()}
+ $('#gateFix').onclick=()=>{
+  if(busy||current.mode||!current.gate_hint)return
+  params[2]=current.gate_hint;tune();$('#gateFix').hidden=true;action('replay')
+ }
  for(let c of ['preview','monitor','live','stop','mute','replay','pick','driver','yy'])$('#'+c).onclick=()=>action(c)
  document.onkeydown=e=>{if(e.key==='Escape'&&current.mode&&!$('dialog[open]'))action('stop')}
  if(!embedded)window.onpagehide=()=>fetch('/api',{method:'POST',headers:{'X-Key':key},body:'{"cmd":"close"}',keepalive:true}).catch(()=>{})
- async function poll(){try{if(!busy){let state=await call('state');if(!busy)render(state)}}catch(e){offline()}finally{setTimeout(poll,current.mode?130:700)}}poll()
+ wakePoll()
+}
+let pollTimer,polling=false
+function wakePoll(){
+ if(polling||!cfg)return
+ clearTimeout(pollTimer)
+ const audio=['preview','replay','monitor','live'].includes(current.mode)
+ pollTimer=setTimeout(poll,document.hidden?1500:audio?130:current.mode?350:1500)
+}
+async function poll(){
+ if(busy){wakePoll();return}
+ polling=true
+ try{
+  const state=await call('state')
+  if(busy)return
+  // Audio levels change at a higher rate than the controls and status text.
+  if(!$('#retry').hidden||warningUntil&&Date.now()>=warningUntil||
+     Object.keys(state).some(k=>k!=='levels'&&state[k]!==current[k])){
+   if(Date.now()>=warningUntil)warningUntil=0
+   render(state)
+  }else if(state.levels.some((v,i)=>v!==current.levels[i])){
+   current.levels=state.levels;meters(state)
+  }
+ }catch(e){offline()}finally{polling=false;wakePoll()}
 }
 init().catch(()=>{offline();setTimeout(()=>{if(!cfg&&!embedded)location.reload()},4500)})
 const canvas=$('canvas'),ctx=canvas.getContext('2d')
-let last=0
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let last=0,waveFrame=0
+function requestWave(){
+ if(!waveFrame&&!document.hidden)waveFrame=requestAnimationFrame(wave)
+}
 function wave(t){
- requestAnimationFrame(wave);if(document.hidden||t-last<(level?45:90))return;last=t
+ waveFrame=0
+ if(document.hidden)return
+ const moving=level>0&&!reduceMotion.matches
+ if(moving){requestWave();if(t-last<45)return}
+ last=t
  let w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
  if(canvas.width!==2*w||canvas.height!==2*h){canvas.width=w*2;canvas.height=h*2}
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h)
  let g=ctx.createLinearGradient(0,0,w,0);['#1856c9','#438dff','#c4e6ff','#ff925b','#ff6124'].forEach((c,i)=>g.addColorStop(i/4,c))
  ctx.strokeStyle=g;ctx.globalCompositeOperation='lighter'
- let a=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/1500
+ let a=moving?t/1500:0
  for(let j=0;j<46;j++){
  ctx.globalAlpha=.048+.48*Math.pow(Math.cos(j*.14),18);ctx.beginPath()
  for(let x=0;x<=w+3;x+=3){let u=x/w,k=j/46
  let y=h*(.47+(.22+.1*level)*Math.sin(u*11+a*.62+k*3.2)*Math.sin(u*3.14)+.115*Math.cos(u*19-a*.38-k*4)+.14*(k-.5))
  ctx.lineTo(x,y)}ctx.stroke()}
 }
-requestAnimationFrame(wave)
+new ResizeObserver(requestWave).observe(canvas)
+reduceMotion.addEventListener('change',requestWave)
+document.addEventListener('visibilitychange',()=>{requestWave();wakePoll()})
+requestWave()
 </script></html>

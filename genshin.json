@@ -1,0 +1,425 @@
+{
+  "原神-空": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/aether-jp 100 epochs 48k v2.zip",
+      102083460,
+      "49d261ca204ceebe19becd0304fb86d549b2f93eef03e222d95e492138823bc6"
+    ]
+  },
+  "原神-阿贝多": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/albedo-jp 110 epochs 48k v2.zip",
+      284806500,
+      "43e5e5cc774366460a8502c9b5e272e111167c2a3f142f3ef03953e74ed8f971"
+    ]
+  },
+  "原神-艾尔海森": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/alhaitam-jp 100 epochs 48k v2.zip",
+      392302477,
+      "950b5bd15f544d944b7b9ec2697241828ba0f27efe8b5156e71e3669d14a0215"
+    ]
+  },
+  "原神-安柏": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/amber-jp 102 epochs 48k v2.zip",
+      309841290,
+      "b646cb3db93b9738e887179b17d684192b4b72c8afa6a62c4da3862ff88ecd28"
+    ]
+  },
+  "原神-神里绫华": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/ayaka-jp 101 epochs 48k v2.zip",
+      348333431,
+      "87288a0e7e48ff2a222d74141cc34b55bf1ee72478165aa4e3fad7f022eb46ee"
+    ]
+  },
+  "原神-芭芭拉": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/barbara-jp 100 epochs 48k v2.zip",
+      373019600,
+      "8b3e5fc9662e0e999429e8fa6fe45a1c5ca25a28b6381a12c4063197b8abe03e"
+    ]
+  },
+  "原神-班尼特": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/bennett-jp 104 epochs 48k v2.zip",
+      287000287,
+      "d0443a796eb4e96fa297e97361a9ad91af6825526c404016f5b4689e019d8e27"
+    ]
+  },
+  "原神-夏洛蒂": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/charlotte-jp 400 epochs 48k v2.zip",
+      150159755,
+      "769a74968231a334ba7f6dda938d5fda5d4088bd9c2c14df8e3484e2e76a9e14"
+    ]
+  },
+  "原神-重云": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/chongyun-jp 104 epochs 48k v2.zip",
+      344663784,
+      "c752f8fc5ee7341070f43446ac268aed3beaefc57a5116a62aaf0a4a1a3fb5f2"
+    ]
+  },
+  "原神-赛诺": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/cyno-jp 100 epochs 48k v2.zip",
+      327290009,
+      "b0cc13ddcf5e65d8fe2b123bc3c6cefb74fd7b5989f32995a206bff625534f72"
+    ]
+  },
+  "原神-迪希雅": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/dehya-jp 100 epochs 48k v2.zip",
+      400198762,
+      "b4eeb0c72d45f2ae89cfa68d744e029de9bcb081db5b67af23ec1ad36f54ae19"
+    ]
+  },
+  "原神-迪奥娜": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/diona-jp 105 epochs 48k v2.zip",
+      368400627,
+      "42fc1ca0b526c8e08065f71fab4342b17fb5d72664cd1d30a350e174c22f518e"
+    ]
+  },
+  "原神-多莉": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/dori-jp 208 epochs 48k v2.zip",
+      324962548,
+      "ac54917d26f23dc9466dfb1974139145223f8d0823962dc6dfe26fc6245fdce4"
+    ]
+  },
+  "原神-珐露珊": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/faruzan-jp 100 epochs 48k v2.zip",
+      81435258,
+      "fc822f84fc1fe1abaa09b813c1a91a4a200b8d24b6f6a68c7804258fd06b4fd9"
+    ]
+  },
+  "原神-芙宁娜": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/furina-jp 275 epochs 48k v2.zip",
+      153089927,
+      "478c50f20df781bab3244c16f82c26d4a1d17906e360a8afa01ae19b12914812"
+    ]
+  },
+  "原神-大慈树王": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/greaterLordRukkhadevata-jp 750 epochs 48k v2.zip",
+      98543780,
+      "1a569064e4d878f954d99eeb0c261453f64e735356a3fa9967d436d9e7259e23"
+    ]
+  },
+  "原神-荒泷一斗": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/itto-jp 100 epochs 40k v2.zip",
+      393999337,
+      "82004d621842301d05e9eb7bad488a78c64fcc610500ec0777a0b2e214b2eeb8"
+    ]
+  },
+  "原神-琴": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/jean-jp 155 epochs 48k v2.zip",
+      236930219,
+      "38527002fa110fb8067ff39d0c4f710d95cdb73bb612bd9cacb12ee87b8e27ea"
+    ]
+  },
+  "原神-卡维": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/kaveh-jp 100 epochs 48k v2.zip",
+      418472487,
+      "8195e2b762a0045df9ed8a89f5f894393cb0acc1633ff8c1a9400dec36f3a640"
+    ]
+  },
+  "原神-枫原万叶": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/kazuha-jp 100 epochs 48k v2.zip",
+      360099336,
+      "23ecf813e7c6525553056dc725547eb2e88a2d133ec1a8dbe5271b9f419047f0"
+    ]
+  },
+  "原神-久岐忍": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/kuki-jp 101 epochs 48k v2.zip",
+      362853667,
+      "a54a6074d78a12bfe71530203e05ed1e968c2dd58e18f81f08280671c5343298"
+    ]
+  },
+  "原神-丽莎": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/lisa-jp 104 epochs 48k v2.zip",
+      305971254,
+      "420a0ce35138b9ea744fd66469e50200bb85119b6af51ba040e332056680561d"
+    ]
+  },
+  "原神-荧": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/lumine-jp 700 epochs 48k v2.zip",
+      106463215,
+      "ba9ba8a4e2cfc4d7cbb48dce1159c6a70057870928e648646feda16fbdf8403e"
+    ]
+  },
+  "原神-琳妮特": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/lynette-jp 307 epochs 48k v2.zip",
+      186256069,
+      "44fc8aee2bdbb26ee95d73e9ac0bff6f4508e73b38b48f24be59b087cf71c353"
+    ]
+  },
+  "原神-林尼": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/lyney-jp 101 epochs 48k v2.zip",
+      406343435,
+      "ea4a76645d2a6645ce37dc5cf8583fce0161c020bd536f70724f1f42c1f4aaaf"
+    ]
+  },
+  "原神-纳西妲": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/nahida-jp 102 epochs 48k v2.zip",
+      424364496,
+      "e15288131fd6a044442bb1e09aa1005defea85851241b3f9f67de68f89169566"
+    ]
+  },
+  "原神-娜维娅": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/navia-jp 114 epochs 48k v2.zip",
+      344888442,
+      "9a654ace658987fc493b19c85278957815ebbe9f7bc62cd0cd964141f95db662"
+    ]
+  },
+  "原神-那维莱特": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/neuvillette-jp 105 epochs 48k v2.zip",
+      340082580,
+      "d236e20c1dfb7de90ce5b384fb887da01f4076242e951c13891a7e520d090a22"
+    ]
+  },
+  "原神-妮露": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/nilou-jp 102 epochs 48k v2.zip",
+      369763133,
+      "12657e3d59ea046dc0e565757d8c12da23120a1090cd64d07d90b9bf6aaf7770"
+    ]
+  },
+  "原神-凝光": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/ningguang-jp 103 epochs 48k v2.zip",
+      365791904,
+      "0b00a80eb13ad15e9409f950ab16a079e405496ff340b9e644d8dfde55ee8d0b"
+    ]
+  },
+  "原神-诺艾尔": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/noelle-jp 101 epochs 48k v2.zip",
+      309818874,
+      "578449400ec45ae1bb159fcd10a87638e54ad70b7659ccde4f05c2b198e171b2"
+    ]
+  },
+  "原神-派蒙": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/paimon-jp 105 epochs 48k v2.zip",
+      340216712,
+      "a8d13cf8a2b15062ccd15f6001699d526c9b031a20c5023707e6ab8af4c1793f"
+    ]
+  },
+  "原神-七七": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/qiqi-jp 409 epochs 48k v2.zip",
+      124978764,
+      "e4b6d8e23bbed641a2109364945ba8f1db3f67fc19e306da4f8d85be4e13b8c3"
+    ]
+  },
+  "原神-雷电将军": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/raiden-jp 104 epochs 48k v2.zip",
+      365857667,
+      "11f9533a8ccc4be9bdc70c2230d2d6ed6cd3c181cfd1832248f293a012f66df4"
+    ]
+  },
+  "原神-雷泽": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/razor-jp 303 epochs 48k v2.zip",
+      121073728,
+      "70653b2bcc0202817f7fa714c4fd021bc8eccac54b073dc4671b468652e3c467"
+    ]
+  },
+  "原神-罗莎莉亚": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/rosaria-jp 500 epochs 48k v2.zip",
+      148774908,
+      "034e7f01f6c58c27b6f6a357cb8cd441b91ed77781c45a7686cdde20bbb647a5"
+    ]
+  },
+  "原神-九条裟罗": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/sara-jp 208 epochs 48k v2.zip",
+      224686759,
+      "b50a3d8f8e4a1e14ad22c3f9ac87f6bd93f2ff5267f90609ca5befaccb5de81d"
+    ]
+  },
+  "原神-申鹤": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/shenhe-jp 125 epochs 48k v2.zip",
+      262821434,
+      "452d7deecd19ef3d34908f0b0f18813cd4fc05b7f279d7fe083f1e4f22e4997b"
+    ]
+  },
+  "原神-希格雯": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/sigewinne-jp 307 epochs 48k v2.zip",
+      130765721,
+      "0e3f7c9246f73d51edcad797ff5e79989420df984e5828a6751e51d7d0ef7c54"
+    ]
+  },
+  "原神-女士": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/signora-jp 1k epochs 48k v2.zip",
+      88380629,
+      "b4589159aa9e910f3474cefe3bab3f7eb4e050d973412e87083c77ac1df1e0dc"
+    ]
+  },
+  "原神-砂糖": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/sucrose-jp 104 epochs 48k v2.zip",
+      344951501,
+      "cb2ac0210a534feb6bc7fa821649d6e6f90af671e003f1dac3db287f35ffa576"
+    ]
+  },
+  "原神-达达利亚": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/tartaglia-jp 103 epochs 48k v2.zip",
+      348233010,
+      "55494b158b2d9b3ec8c5aff56240916e1a740f5c8bd71b05ad0ba9715c8cf58b"
+    ]
+  },
+  "原神-温迪": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/venti-jp 100 epochs 48k v2.zip",
+      316609710,
+      "07a1c78dc3e72f80451ece9c12407d88de4df4ff824b06285b48f886f47a754a"
+    ]
+  },
+  "原神-莱欧斯利": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/wriothesley-jp 101 epochs 48k v2.zip",
+      380635900,
+      "af3e9c1a0bb8b3dfe80bdb867de0bb1934aa4f8d53fb7212841e900b6467d213"
+    ]
+  },
+  "原神-魈": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/xiao-jp 100 epochs 48k v2.zip",
+      288401053,
+      "e725b17857dd83d2ba41757e23cfe586dc98a1c8a6434d192c2a6197cff9808f"
+    ]
+  },
+  "原神-烟绯": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/yanfei-jp 107 epochs 48k v2.zip",
+      413045185,
+      "d7d53c80152f94a6260dc02c0a9b5937d555fd77842e78ddcf56a9fe83d4c75f"
+    ]
+  },
+  "原神-钟离": {
+    "repo": "ArkanDash/rvc-genshin-impact/resolve/f120a90b21dc31a3f14ed64732b96aea755a96d6/",
+    "category": "原神",
+    "archive": [
+      "prezipped/v2/zhongli-jp 102 epochs 48k v2.zip",
+      361219838,
+      "c30e68f49a90aae6a4571cf7c043e9b338e3726e89d8c6dfef5ffe1dfce043e7"
+    ]
+  }
+}

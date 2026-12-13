@@ -55,7 +55,7 @@ class Recordings:
 class Cancelled(Exception):
     pass
 
-def samples(paths,stop):
+def samples(paths,stop,predictor=None):
     for path in paths:
         with sf.SoundFile(str(path)) as src:
             sr=src.samplerate
@@ -73,7 +73,7 @@ def samples(paths,stop):
                 x=x[:len(x)//480*480]
                 x*=min(6.,.86/max(.001,float(abs(x).max())))
                 x16=v.signal.resample_poly(x,1,3)
-                pitch,hz=v.f0_track(x16,len(x)//480,0)
+                pitch,hz=v.f0_track(x16,len(x)//480,0,predictor)
                 voiced=np.flatnonzero(hz>0)
                 if len(voiced)>=8:
                     yield x,x16,pitch,hz,voiced
@@ -98,7 +98,7 @@ def train(paths,name,steps,report,stop,output=OUTPUT):
     bank=[]
     report('分段并提取音高和 HuBERT 特征…')
     with torch.no_grad():
-        for x,x16,p,hz,voiced in samples(paths,stop):
+        for x,x16,p,hz,voiced in samples(paths,stop,base.predictor):
             f=base.encoder(torch.from_numpy(x16).to(dev,base.dtype)[None]).last_hidden_state
             f=f.repeat_interleave(2,dim=1).float()
             f=torch.cat([f,f[:,-1:].expand(-1,len(p)-f.shape[1],-1)],1)

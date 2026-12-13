@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+.runtime/
+*.ckpt
 .env*
 **/models/
 *.pth
@@ -33,3 +35,12 @@ datasets/
 recordings/
 .vscode/
 .idea/
+.android-signing/
+*.jks
+*.keystore
+*.p12
+*.dpapi
+*.apk
+*.aab
+*.idsig
+output/

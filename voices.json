@@ -1,0 +1,393 @@
+{
+  "女声-OI": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-OI.pth",
+      57546137,
+      "e6a934e8b48bb3890fd6f0fc9941e151dac7047cf58cf0e4a4452c55be373afc"
+    ]
+  },
+  "女声-云儿青春": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-云儿青春.pth",
+      57576634,
+      "cbd7dd0f07fe7b6e809760a52525b48d63464b577e44962269cd0e1224931ee1"
+    ],
+    "index": [
+      "indices/女声-云儿青春.index",
+      459782539,
+      "dd9425c32d385c22e1e0845d4989b2c8e88f6f10b384de67c6811f8094dd0a81"
+    ]
+  },
+  "女声-佩佩": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-佩佩.pth",
+      57546137,
+      "c31ca48af3bdae56bec23fff35532d1ca2efc8c4fa6eb506084bc744a2ab797a"
+    ]
+  },
+  "女声-北极星": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-北极星.pth",
+      57545678,
+      "e79dead9ee9a7c16b5b4ad85afcc29277810c8c4bcaf76d4d8d76bbf503d2050"
+    ],
+    "index": [
+      "indices/女声-北极星.index",
+      321127099,
+      "0e8136bd1d761631ee2b53a921dcee86e7b9f966282e67a0d4ad6de86ed92a42"
+    ]
+  },
+  "女声-可可": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-可可.pth",
+      55185795,
+      "d6dc199263333d019d303a2ea5ef0f9f58e468f2e0890d56aedaa5605ad67b15"
+    ],
+    "index": [
+      "indices/女声-可可.index",
+      198182739,
+      "ac6ce0ca740d271582a28136659b32a2fb2f9b788cafd26537f13b47666c8c7c"
+    ]
+  },
+  "女声-合集": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-合集.pth",
+      55185336,
+      "fd73f74dcaad5028da599eb3034eb354f513154ef8f19142ebe7187f31a4585e"
+    ],
+    "index": [
+      "indices/女声-合集.index",
+      447776699,
+      "3bdced30c23c9b71786efdd747096f35786b5b7a3a60a1176f12634779c54b3d"
+    ]
+  },
+  "女声-婉心": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-婉心.pth",
+      57545678,
+      "45cd23e85a97d6c1ac4bd4c67c681d03d1c2532d7b5fcb41a32bebaa53cd2ddb"
+    ],
+    "index": [
+      "indices/女声-婉心.index",
+      196769019,
+      "534b0fbee93d7b48f00a18b33b1c878589b722011a65517705bd2c72eaaacfb3"
+    ]
+  },
+  "女声-学姐": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-学姐.pth",
+      55224197,
+      "2c0e642947641c2da4bf6b8a4d0c9b0bbe6d42d7b490efdb3ff6413aeb5b0d33"
+    ]
+  },
+  "女声-小秋少羽": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-小秋少羽.pth",
+      57587624,
+      "91f970ea6a584df486e0c1cdac8c62ef6538a4f3c6751ff2a01dac4ef070dd41"
+    ],
+    "index": [
+      "indices/女声-小秋少羽.index",
+      196769019,
+      "7af2f2666b8598549d13d3c45ea69c1c6280ab9ef7a7f6948b31e7893b6901c1"
+    ]
+  },
+  "女声-石榴": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-石榴.pth",
+      55218256,
+      "64fc94433fc1aa889fff532c8a903fb30e504cff82345344c17c420a709427aa"
+    ]
+  },
+  "女声-苏苏少洛": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-苏苏少洛.pth",
+      57587624,
+      "a773894f0cb2d86abc2a63f0093c36ab2f993b209d9fa4e3521bc6178a86aaec"
+    ],
+    "index": [
+      "indices/女声-苏苏少洛.index",
+      73310299,
+      "9a762e64e29e2b02e2b6e7408d5233b83611ebdb3801a1da0174412800289acc"
+    ]
+  },
+  "女声-草莓": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-草莓.pth",
+      57587624,
+      "b75943f97832e5e66cd7ded6c54bb1407c704c4553c0e8aa171f17a6cb0a4eea"
+    ]
+  },
+  "女声-诗韵": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-诗韵.pth",
+      57552473,
+      "eb1e60505fb505d52102497d209ea453ba76ce25007ba1b69b5b987afd5e9d0c"
+    ],
+    "index": [
+      "indices/女声-诗韵.index",
+      171359019,
+      "2dd979b637dc708252966da41de696ea198869f8b86e7fc26675ef8bfde63e02"
+    ]
+  },
+  "女声-雅琳御姐": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/女声-雅琳御姐.pth",
+      57581999,
+      "c162802b00ee29ef5f2ed3595fa200495fe11e8e336fc5ce1cc4a320aca05541"
+    ],
+    "index": [
+      "indices/女声-雅琳御姐.index",
+      202482419,
+      "e03bcab3631db4a2ed9c512b488f00ac8574c8df960a4bf19a715b6e43b55ffd"
+    ]
+  },
+  "男声-01号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-01号.pth",
+      55221469,
+      "4b5ec5c952355cb903280b5d904ad9d6e04d84d2da2a3f7afca61b866884ad47"
+    ],
+    "index": [
+      "indices/男声-01号.index",
+      358903299,
+      "0a75d12132405feae19ba8683e805b96c23cc244d24d441485b10bbe21691213"
+    ]
+  },
+  "男声-02号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-02号.pth",
+      55225574,
+      "b321836029fb360a56d8beec586c1e6f416e030539165419915e4c432866571f"
+    ],
+    "index": [
+      "indices/男声-02号.index",
+      91497699,
+      "5e788746f225e325c56394b1628f389b2245ccc0b23911b4a547e2dae484ca55"
+    ]
+  },
+  "男声-03号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-03号.pth",
+      55225115,
+      "f1dd07e57a7e1ea22fba97a1bef433c8aaf4274a26a07066d14f9f170b09e421"
+    ],
+    "index": [
+      "indices/男声-03号.index",
+      35534099,
+      "428566b6da9b56d35438bfbaf6769e638827fa0724fbf67b567e3acac582877a"
+    ]
+  },
+  "男声-04号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-04号.pth",
+      55219174,
+      "1faa527d2f92bcc79ba58b90e4a4a9298f889e18d36397c02770f11ab8e2d4d8"
+    ],
+    "index": [
+      "indices/男声-04号.index",
+      31588619,
+      "dea8c74de4feb79a30a7fdf4415dc0fd22aad7127353856e5159577750f2c800"
+    ]
+  },
+  "男声-06号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-06号.pth",
+      55019812,
+      "43fe5f6cb222e53295a8ba80a3507596bf573f25a7013a178e131c5db2cfc430"
+    ],
+    "index": [
+      "indices/男声-06号.index",
+      52405099,
+      "8fe466612c657d9bf132bb22a19bf54ff3efc4e5f0451f1b1c24f2a09a418476"
+    ]
+  },
+  "男声-07号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-07号.pth",
+      55192195,
+      "d9ae2d8c5526097e4f68295f6fa11654c24c3a71d4acb1cf37e8a2a06d6ec65e"
+    ],
+    "index": [
+      "indices/男声-07号.index",
+      574429379,
+      "da04c5ea22fd01997b4d442f6a4fb839f51dc663d7ed23633814e75f3459bc92"
+    ]
+  },
+  "男声-08号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-08号.pth",
+      55019812,
+      "c511e652918b84bcff1deb6279d92e8a5680da02db709c3d68992ec11378ba3d"
+    ],
+    "index": [
+      "indices/男声-08号.index",
+      33418363,
+      "995a92e823cc9b340f87a9e6b9dcab5725609ca6d711347cecd79e8c843b27d8"
+    ]
+  },
+  "男声-09号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-09号.pth",
+      54996174,
+      "d849c8344b68053994c53d78521c3f50543c53317a5c7a7ed895a396cf1f8308"
+    ],
+    "index": [
+      "indices/男声-09号.index",
+      40471051,
+      "c8dcafe8a5fa312a7744a9cf97e1d17f6ca169f05e693287512a2a9af2da8061"
+    ]
+  },
+  "男声-10号": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-10号.pth",
+      55220092,
+      "24008efc861d0f2cc526870d7c5e5ea2c84bf6a871676bb4004991151432e34e"
+    ],
+    "index": [
+      "indices/男声-10号.index",
+      480800459,
+      "01f11d059fa6bac3cfe6cfdf468f4a0dbcec74302fa6e0f274a47e569f3d48f4"
+    ]
+  },
+  "男声-烟嗓": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-烟嗓.pth",
+      55028966,
+      "878e8fae0f1d7be4e4a41763ed3d0555d9af0c538f33da1255e736137e7a40a8"
+    ],
+    "index": [
+      "indices/男声-烟嗓.index",
+      94643827,
+      "c6836299e7762c54792343ef2298b615e3c1b5969954f2ec786538d6524ecac6"
+    ]
+  },
+  "男声-男神": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-男神.pth",
+      54996174,
+      "15cd2650f58de726f9e8e4d8b043a7bd8f9213185487d84b08e58d5fbcf9a4c2"
+    ],
+    "index": [
+      "indices/男声-男神.index",
+      63950083,
+      "c836eb9f9e48cd8ef8c4c7de8fed7782a443331318d61c368637fa3b4aa9f0be"
+    ]
+  },
+  "男声-青年": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-青年.pth",
+      54996633,
+      "d40f4dcb7667a5c27fc270937eeab30bb768ec60409fa411a48fe89ed6d64a37"
+    ],
+    "index": [
+      "indices/男声-青年.index",
+      32931259,
+      "3e3d681410582544415f132c42c0baeca5b4b594521c5a563b1b3b29dc876b5e"
+    ]
+  },
+  "男声-青年瘦弱": {
+    "repo": "chaye741/RVC-Voice-Models/resolve/acfd9f836ca1fc862a594bc303cfccee8d565e94/",
+    "model": [
+      "weights/男声-青年瘦弱.pth",
+      55020730,
+      "0647284d3c67bb24cda3c0548573f561bc78b6a141bf480724afba73ec7607f7"
+    ],
+    "index": [
+      "indices/男声-青年瘦弱.index",
+      119875195,
+      "0c62e0855a92cf210d5fb53b32053495ae535686d0e2f6c95cc4b1a3e38b22ce"
+    ]
+  },
+  "maobailing_rvc": {
+    "repo": "maotianchen/maobailing_rvc/resolve/e56357e07e6788617318733dce1e10eb92889633/",
+    "model": [
+      "maobailing_rvc.pth",
+      55225035,
+      "c386a153eace55a15cc50b02d102732fa08c1c6a144184be3424c2188a46867c"
+    ],
+    "index": [
+      "maobailing_rvc.index",
+      92566459,
+      "a9a17b93dc6d7d078d413dacf4c855e02685fa3000d5b64bf2bb1faa82ba43fa"
+    ]
+  },
+  "guanguanV1": {
+    "repo": "licyk/rvc-model/resolve/ad931ef3dc18f2d63ef81ecafddd498a111c8ecd/",
+    "model": [
+      "voices/guanguanV1/guanguanV1.pth",
+      55024402,
+      "5a4920ef7b8c28be41dbd3afe2bd8cc852bccc5da82ac0590afb2a160ca81bb2"
+    ],
+    "index": [
+      "voices/guanguanV1/guanguanV1.index",
+      33496795,
+      "d04454f009988ad7e3d830d3d8870b3d107978738e2e3b10bd415038ed882cac"
+    ]
+  },
+  "keruanV1": {
+    "repo": "licyk/rvc-model/resolve/ad931ef3dc18f2d63ef81ecafddd498a111c8ecd/",
+    "model": [
+      "voices/keruanV1/keruanV1.pth",
+      55024861,
+      "9b3808d83e99b7c7b01cc1e33cee79ab8f1ebed08708b72066917465ea336e56"
+    ],
+    "index": [
+      "voices/keruanV1/keruanV1.index",
+      41683651,
+      "8e8d2000be4c6dce12102fe417e03ac13c338328da424e33a8e71d94eb1b3380"
+    ]
+  },
+  "kikiV1": {
+    "repo": "licyk/rvc-model/resolve/ad931ef3dc18f2d63ef81ecafddd498a111c8ecd/",
+    "model": [
+      "voices/kikiV1/kikiV1.pth",
+      55025320,
+      "fb48c0a982317073c343e440e0c88337c3c605908429d81d420ea123bc83b5b5"
+    ],
+    "index": [
+      "voices/kikiV1/kikiV1.index",
+      58956235,
+      "5f20e83f2e232f2077fed5a064bc92865899e2330a1ff10f2c54b2bae834c647"
+    ]
+  },
+  "zhanzhanv2-xi": {
+    "repo": "licyk/rvc-model/resolve/ad931ef3dc18f2d63ef81ecafddd498a111c8ecd/",
+    "model": [
+      "voices/zhanzhanv2-xi/zhanzhanv2-xi.pth",
+      55222703,
+      "c957d999a39ab2c787a15f2105934176c536288625cacfc239b8fd416ffc766c"
+    ],
+    "index": [
+      "voices/zhanzhanv2-xi/zhanzhanv2-xi.index",
+      250792219,
+      "91f14f20f342f7585d050e6df96e4b451761608e7a483e8454c9490cced67eee"
+    ]
+  }
+}

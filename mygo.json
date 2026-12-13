@@ -1,0 +1,92 @@
+{
+  "MyGO-高松灯": {
+    "repo": "Wanlau/RVC_BanGDream/resolve/7f73089d0c405d605e90d76484b8679ad50fb85a/",
+    "category": "MyGO",
+    "slug": "Tomori",
+    "model": [
+      "Tomori_v2/Tomori_v2.pth",
+      55222703,
+      "ec24b072b64e2be3f9716f530e8e503bbe1238ce83de1159cc8ca86062bddfd5"
+    ],
+    "index": [
+      "Tomori_v2/added_IVF2922_Flat_nprobe_1_Tomori_v2_v2.index",
+      360058299,
+      "e67dfbae0347be76bc7b340fbe6ee4178fbf4e68d7166393a586cbfd118f641c"
+    ]
+  },
+  "MyGO-千早爱音": {
+    "repo": "Wanlau/RVC_BanGDream/resolve/7f73089d0c405d605e90d76484b8679ad50fb85a/",
+    "category": "MyGO",
+    "slug": "Anon",
+    "model": [
+      "Anon_v2/Anon_v2.pth",
+      55222703,
+      "493ff6c8d9bee6b9d9fa778500a6a3b6b227be4b148a5c9b83a1f4ab4cd88c2e"
+    ],
+    "index": [
+      "Anon_v2/added_IVF4511_Flat_nprobe_1_Anon_v2_v2.index",
+      555807699,
+      "1db0b453c95efd4e204f9874ff4ebd41e0cdaab61e86c79f385d8a16716e0aa2"
+    ]
+  },
+  "MyGO-要乐奈": {
+    "repo": "Wanlau/RVC_BanGDream/resolve/7f73089d0c405d605e90d76484b8679ad50fb85a/",
+    "category": "MyGO",
+    "slug": "Rana",
+    "model": [
+      "Rana_v2/Rana_v2.pth",
+      55222703,
+      "41053a7ac0028685c2a26d764e01af148c75e93c85ba8f6cac4a6909f66e391a"
+    ],
+    "index": [
+      "Rana_v2/added_IVF923_Flat_nprobe_1_Rana_v2_v2.index",
+      113799979,
+      "c1c8212c49d9911b9f7be0156a4a06604e70d8554a2cde5613336398efdb52f4"
+    ]
+  },
+  "MyGO-长崎爽世 0": {
+    "repo": "Wanlau/RVC_BanGDream/resolve/7f73089d0c405d605e90d76484b8679ad50fb85a/",
+    "category": "MyGO",
+    "slug": "Soyo0",
+    "model": [
+      "Soyo0_v2/Soyo0_v2.pth",
+      55222703,
+      "2af450db47bd73219337ef62f1323ecbc1a0ec93beb6c73387d5d8a14fb1661b"
+    ],
+    "index": [
+      "Soyo0_v2/added_IVF1972_Flat_nprobe_1_Soyo0_v2_v2.index",
+      243012139,
+      "7fa2add4e55858725def98117339bd0f8450f9883932dc38010bd87a93296c8c"
+    ]
+  },
+  "MyGO-长崎爽世 1": {
+    "repo": "Wanlau/RVC_BanGDream/resolve/7f73089d0c405d605e90d76484b8679ad50fb85a/",
+    "category": "MyGO",
+    "slug": "Soyo1",
+    "model": [
+      "Soyo1_v2/Soyo1_v2.pth",
+      55222703,
+      "7d8e9699e83f5651c82ad1d913a78783ab19397b83a011b09cf6542eb78b85be"
+    ],
+    "index": [
+      "Soyo1_v2/added_IVF2023_Flat_nprobe_1_Soyo1_v2_v2.index",
+      249283019,
+      "2541cf649107a09252d0310abbf6c4c5b037687222229ae04160612385b82d55"
+    ]
+  },
+  "MyGO-椎名立希": {
+    "repo": "Wanlau/RVC_BanGDream/resolve/7f73089d0c405d605e90d76484b8679ad50fb85a/",
+    "category": "MyGO",
+    "slug": "Taki",
+    "model": [
+      "Taki_v2/Taki_v2.pth",
+      55222703,
+      "7089305bf690ced9b82600b2b66dcdde7d38ed5a3e605646a2902a8075597320"
+    ],
+    "index": [
+      "Taki_v2/added_IVF2928_Flat_nprobe_1_Taki_v2_v2.index",
+      360809819,
+      "47ef3978b7fa76b926d6d7887154cc9633f43825792cc63019c8be7b3c4bd793"
+    ]
+  }
+}
