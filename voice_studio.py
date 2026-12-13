@@ -600,7 +600,7 @@ def run_audio(app, mic, dest, effect, path, ms, preview, *, replay=False, monito
             changer = Changer(model,rate,ms,effect)
 
 
-BG, CARD, FG, SUB, ACC = '#101421','#1a2032','#f4f7ff','#a7b5ce','#62e5c3'
+BG, CARD, FG, SUB, ACC = '#101421','#1a2032','#f4f7ff','#a7b5ce','#ff925b'
 FONT = 'Microsoft YaHei UI'
 PRESETS = {'明亮':4, '低沉':-4, '机甲':-2, '原声':0, 'RVC':0}
 SPEED = {'低延迟':80,'均衡':100,'稳定':160}
@@ -608,7 +608,7 @@ SPEED = {'低延迟':80,'均衡':100,'稳定':160}
 class Studio:
     def __init__(self,root):
         self.root = root
-        root.title('声屿   ·   YY 实时变声器')
+        root.title('SANZO-RVC-Live   ·   YY 实时变声器')
         root.configure(bg=BG)
         root.resizable(True,True)
         if root.winfo_screenheight() < 820:
@@ -656,7 +656,7 @@ class Studio:
         def btn(parent,s,fn,primary=False,lock=True,**pack):
             w = tk.Button(parent,text=s,command=fn,font=(FONT,10,'bold'),cursor='hand2',bd=0,relief='flat',
                           padx=13,pady=7,bg=ACC if primary else '#303951',fg=BG if primary else FG,
-                          activebackground='#94ffe0',activeforeground=BG,disabledforeground='#7888a4')
+                          activebackground='#ffbb92',activeforeground=BG,disabledforeground='#7888a4')
             w.pack(**pack)
             if lock:
                 self.controls.append((w,'normal'))
@@ -671,7 +671,7 @@ class Studio:
             self.controls.append((w,'readonly'))
         box = frame(root,padx=20,pady=15,fill='both')
         top = frame(box,fill='x',pady=3)
-        txt(top,'声屿',19,ACC,True,side='left')
+        txt(top,'SANZO',17,ACC,True,side='left')
         txt(top,'   实时变声器    /    YY 语音',11,SUB,side='left')
         btn(top,'打开 YY',self.open_yy,lock=False,side='right')
         btn(top,'接入指南',self.guide,lock=False,side='right',padx=8)
@@ -723,7 +723,7 @@ class Studio:
         # A visible thumb on dark backgrounds.
         for child in pane.winfo_children():
             if isinstance(child,tk.Scale):
-                child.configure(bg='#68cbb6')
+                child.configure(bg='#689eff')
         meters = frame(box,fill='x',pady=(13,4))
         self.meters = []
         for name in ('输入','输出'):

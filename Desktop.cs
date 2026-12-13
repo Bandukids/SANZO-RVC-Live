@@ -30,7 +30,7 @@ class Desktop {
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static int Run(string html, string profile) {
-        var form = new Form {Text="声屿 · 实时变声器", Width=1080, Height=850,
+        var form = new Form {Text="SANZO-RVC-Live · 实时变声器", Width=1080, Height=850,
             MinimumSize=new System.Drawing.Size(365,480), StartPosition=FormStartPosition.CenterScreen,
             BackColor=System.Drawing.Color.FromArgb(9,15,35)};
         var web=new WebView2 {Dock=DockStyle.Fill,Visible=false};

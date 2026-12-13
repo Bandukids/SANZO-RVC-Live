@@ -124,6 +124,8 @@ class Session:
         elif cmd=='mute' and self.mode in ('live','monitor'):
             self.mute_epoch += 1
             self.muted = not self.muted
+        elif cmd=='sound_settings':
+            v.os.startfile('ms-settings:sound')
         elif cmd=='yy':
             v.Studio.open_yy(self)
         elif cmd=='driver' and not self.mode:
