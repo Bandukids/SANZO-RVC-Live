@@ -24,13 +24,18 @@ jobs:
           cache-disabled: true
       - name: Run unit tests and build debug APK
         working-directory: android
-        run: gradle --no-daemon --console plain testDebugUnitTest assembleDebug
+        timeout-minutes: 7
+        run: |
+          gradle --no-daemon --console plain testDebugUnitTest assembleDebug
+          grep '<testsuite ' app/build/test-results/testDebugUnitTest/*.xml
       - name: Check APK
         run: |
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
-          unzip -l "$apk" | grep -E 'lib/(arm64-v8a|x86_64)/libonnxruntime.so'
+          for abi in arm64-v8a x86_64; do
+            unzip -Z1 "$apk" | grep -Fx "lib/$abi/libonnxruntime.so"
+          done
           if unzip -Z1 "$apk" | grep -E '\.(pth|onnx|wav|index)$'; then exit 1; fi
           cp "$apk" SANZO-RVC-Live-Android.apk
           sha256sum SANZO-RVC-Live-Android.apk | tee SHA256SUMS
@@ -41,20 +46,24 @@ jobs:
           path: |
             SANZO-RVC-Live-Android.apk
             SHA256SUMS
+      - name: Build automated Android tests with a synthetic audio signal
+        working-directory: android
+        run: |
+          python3 -m venv "$RUNNER_TEMP/signal-env"
+          "$RUNNER_TEMP/signal-env/bin/pip" install --quiet onnx==1.20.1
+          "$RUNNER_TEMP/signal-env/bin/python" tests/make_signal.py
+          gradle --no-daemon --console plain :app:assembleDebugAndroidTest
       - name: Exercise the Android app on an API 35 emulator
         working-directory: android
         timeout-minutes: 10
         run: |
           set -eu
-          python3 -m venv "$RUNNER_TEMP/signal-env"
-          "$RUNNER_TEMP/signal-env/bin/pip" install --quiet onnx==1.20.1
-          "$RUNNER_TEMP/signal-env/bin/python" tests/make_signal.py
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           if [ ! -w /dev/kvm ]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
           image='system-images;android-35;google_apis;x86_64'
           sdkmanager --install "emulator" "$image" > "$RUNNER_TEMP/sdk.log" || { tail -c 1200 "$RUNNER_TEMP/sdk.log"; exit 1; }
           echo no | avdmanager create avd --force --name sanzo --package "$image" --device pixel_5
-          emulator -avd sanzo -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics > "$RUNNER_TEMP/boot.log" 2>&1 &
+          emulator -avd sanzo -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -no-metrics > "$RUNNER_TEMP/boot.log" 2>&1 &
           pid=$!
           trap 'adb emu kill || true' EXIT
           for i in {1..100}; do

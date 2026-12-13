@@ -72,9 +72,46 @@ def export(voice, output):
         tmp.unlink(missing_ok=True)
 
 
+def choose():
+    import tkinter as tk
+    from tkinter import filedialog, messagebox
+    window = tk.Tk()
+    window.withdraw()
+    try:
+        source = filedialog.askopenfilename(
+            title="选择已授权的 RVC v2 48 kHz 音色", initialdir=str(v.ASSETS),
+            filetypes=[("RVC 模型", "*.pth")])
+        if not source:
+            return
+        voice = Path(source).resolve()
+        folder = v.ASSETS / "mobile"
+        folder.mkdir(exist_ok=True)
+        output = folder / (voice.stem + ".onnx")
+        n = 1
+        while output.exists():
+            n += 1
+            output = folder / f"{voice.stem} ({n}).onnx"
+        if not messagebox.askokcancel("导出安卓音色",
+                f"将生成 {output.name}。请预留约 1 GB 空间。转换时请保持此窗口开启。"):
+            return
+        export(voice, output)
+        messagebox.showinfo("导出成功", f"把这个文件复制到手机，在应用里选择「导入音色」。\n\n{output}")
+        if sys.platform == "win32":
+            os.startfile(str(folder))
+    except Exception as exc:
+        messagebox.showerror("无法导出", str(exc))
+        raise
+    finally:
+        window.destroy()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--choose', action='store_true', help='Open the Windows voice picker')
     parser.add_argument('--voice', type=Path, default=v.DEMO)
     parser.add_argument('--out',type=Path,default=v.ASSETS/'mobile'/'SANZO-v2.onnx')
     args = parser.parse_args()
-    export(args.voice.resolve(), args.out.resolve())
+    if args.choose:
+        choose()
+    else:
+        export(args.voice.resolve(), args.out.resolve())
