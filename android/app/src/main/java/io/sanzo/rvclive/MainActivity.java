@@ -20,7 +20,7 @@ import java.util.concurrent.*;
 import org.json.*;
 
 public final class MainActivity extends Activity {
-    private static final int MIC=41, MODEL=42, SAVE=43, RATE=48000;
+    private static final int MIC=41, MODEL=42, SAVE=43, WAV=44, RATE=48000;
     private final ExecutorService audio=Executors.newSingleThreadExecutor();
     private WebView web;
     private AudioManager manager;
@@ -119,13 +119,17 @@ public final class MainActivity extends Activity {
                 startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                     .addCategory(Intent.CATEGORY_OPENABLE),MODEL);
                 break;
+            case "wav":
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*")
+                    .addCategory(Intent.CATEGORY_OPENABLE),WAV);
+                break;
             case "clear":
                 dry=null;wet=null;notifyUser("已清空内存中的录音。");
                 break;
             case "remove":
                 new AlertDialog.Builder(this).setTitle("移除本机音色？").setMessage("仅移除应用内的模型副本，原文件保留。")
                     .setNegativeButton("取消",null).setPositiveButton("移除",(d,w)->start("remove",()->{
-                        releaseEngine();Files.deleteIfExists(model.toPath());modelName="";
+                        releaseEngine();Files.deleteIfExists(model.toPath());modelName="";wet=null;
                         getPreferences(0).edit().remove("voice").apply();
                         message="已移除音色。";
                     })).show();
@@ -150,6 +154,17 @@ public final class MainActivity extends Activity {
         Uri uri=data.getData();
         if(!"content".equals(uri.getScheme())){notifyUser("请选择系统文件管理器中的文件。");return;}
         if(request==MODEL)start("import",()->install(uri));
+        if(request==WAV)start("wav",()->{
+            notifyUser("正在读取 WAV…");
+            try(InputStream in=getContentResolver().openInputStream(uri)){
+                if(in==null)throw new IOException();
+                short[] clip=WavInput.read(in,()->cancel);
+                if(cancel)return;
+                dry=clip;wet=null;
+                message="WAV 已导入，可切换音色试听。";
+            }catch(WavInput.FormatError e){throw new UserError(e.getMessage());}
+            catch(IOException e){throw new UserError("无法读取完整的 WAV，请检查文件。");}
+        });
         if(request==SAVE)start("save",()->{
             short[] dataOut=convert();
             if(cancel)return;
@@ -197,12 +212,13 @@ public final class MainActivity extends Activity {
             }catch(JSONException ignored){}
         });
     }
-    private void meter(short[] block,int n){
+    private void meter(short[] block,int n){meter(block,0,n);}
+    private void meter(short[] block,int offset,int n){
         long now=SystemClock.elapsedRealtime();
         if(now-lastUpdate<70)return;
         lastUpdate=now;
         int m=0;
-        for(int i=0;i<n;i++)m=Math.max(m,Math.abs((int)block[i]));
+        for(int i=offset;i<offset+n;i++)m=Math.max(m,Math.abs((int)block[i]));
         peak=(int)(100*Math.sqrt(m/32768.0));publish();
     }
 
@@ -294,7 +310,7 @@ public final class MainActivity extends Activity {
                 int n=player.write(pcm,i,Math.min(1920,pcm.length-i),AudioTrack.WRITE_BLOCKING);
                 if(n<=0)throw new IOException();
                 i+=n;progress=100*i/pcm.length;
-                meter(Arrays.copyOfRange(pcm,i-n,i),n);
+                meter(pcm,i-n,n);
             }
             long until=SystemClock.elapsedRealtime()+2500;
             while(!cancel&&player.getPlaybackHeadPosition()<pcm.length&&SystemClock.elapsedRealtime()<until)
@@ -370,7 +386,7 @@ public final class MainActivity extends Activity {
         return engine;
     }
     private void install(Uri uri) throws Exception {
-        String label="RVC v2";
+        String label="RVC";
         try(android.database.Cursor c=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){
             if(c!=null&&c.moveToFirst()&&c.getString(0)!=null)label=c.getString(0);
         }
@@ -390,9 +406,15 @@ public final class MainActivity extends Activity {
             }
             if(cancel)return;
             releaseEngine();notifyUser("正在检查模型并试运行…");
-            try(MobileVoice candidate=new MobileVoice(tmp)){candidate.test();}
-            if(cancel)return;
-            Files.move(tmp.toPath(),model.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            MobileVoice candidate=new MobileVoice(tmp);
+            try {
+                candidate.test();
+                if(cancel)return;
+                Files.move(tmp.toPath(),model.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+                engine=candidate; // Keep the validated session for the first preview.
+            } finally {
+                if(engine!=candidate)candidate.close();
+            }
             modelName=label;wet=null;
             getPreferences(0).edit().putString("voice",label).apply();
             message="音色导入成功，选择 RVC 开始试听。";

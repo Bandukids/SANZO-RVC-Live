@@ -56,4 +56,33 @@ public class AudioMathTest {
         assertEquals(4,wav.getInt(40));
         assertEquals(-333,wav.getShort(44));
     }
+    @Test public void importedAudioRoundTrips() throws Exception {
+        short[] input=tone(193);
+        ByteArrayOutputStream file=new ByteArrayOutputStream();
+        AudioMath.wav(file,input);
+        assertArrayEquals(input,WavInput.read(new ByteArrayInputStream(file.toByteArray()),()->false));
+    }
+    @Test public void importStereoAndResample() throws Exception {
+        short[] data=new short[44100*2];
+        for(int i=0;i<data.length;i+=2){data[i]=-2000;data[i+1]=6000;}
+        ByteArrayOutputStream file=new ByteArrayOutputStream();
+        AudioMath.wav(file,data);
+        ByteBuffer bytes=ByteBuffer.wrap(file.toByteArray()).order(ByteOrder.LITTLE_ENDIAN);
+        bytes.putShort(22,(short)2).putInt(24,44100).putInt(28,176400).putShort(32,(short)4);
+        short[] mono=WavInput.read(new ByteArrayInputStream(bytes.array()),()->false);
+        assertEquals(48000,mono.length);
+        for(short s:mono)assertEquals(2000,s);
+    }
+    @Test public void corruptAndCancelledImportsFail() throws Exception {
+        ByteArrayOutputStream file=new ByteArrayOutputStream();
+        AudioMath.wav(file,tone(175));
+        byte[] data=file.toByteArray();
+        assertThrows(InterruptedIOException.class,()->WavInput.read(new ByteArrayInputStream(data),()->true));
+        assertThrows(EOFException.class,()->WavInput.read(new ByteArrayInputStream(data,0,52),()->false));
+        data[34]=24;
+        assertThrows(WavInput.FormatError.class,()->WavInput.read(new ByteArrayInputStream(data),()->false));
+        data[34]=16;
+        ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).putInt(40,Integer.MAX_VALUE);
+        assertThrows(WavInput.FormatError.class,()->WavInput.read(new ByteArrayInputStream(data),()->false));
+    }
 }

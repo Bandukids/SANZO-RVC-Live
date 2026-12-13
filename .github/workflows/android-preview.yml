@@ -22,11 +22,11 @@ jobs:
         with:
           gradle-version: '8.9'
           cache-disabled: true
-      - name: Run unit tests and build debug APK
+      - name: Run unit tests and build debug and unsigned release APKs
         working-directory: android
         timeout-minutes: 7
         run: |
-          gradle --no-daemon --console plain testDebugUnitTest assembleDebug
+          gradle --no-daemon --console plain testDebugUnitTest assembleDebug assembleRelease
           grep '<testsuite ' app/build/test-results/testDebugUnitTest/*.xml
       - name: Check APK
         run: |
@@ -39,6 +39,18 @@ jobs:
           if unzip -Z1 "$apk" | grep -E '\.(pth|onnx|wav|index)$'; then exit 1; fi
           cp "$apk" SANZO-RVC-Live-Android.apk
           sha256sum SANZO-RVC-Live-Android.apk | tee SHA256SUMS
+          release=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$release"
+          for abi in arm64-v8a x86_64; do
+            unzip -Z1 "$release" | grep -Fx "lib/$abi/libonnxruntime.so"
+          done
+          if unzip -Z1 "$release" | grep -E '\.(pth|onnx|wav|index|keystore|jks)$'; then exit 1; fi
+          sha256sum "$release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release-unsigned
+          if-no-files-found: error
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
       - uses: actions/upload-artifact@v4
         with:
           name: SANZO-RVC-Live-Android

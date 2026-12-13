@@ -39,8 +39,9 @@ final class AudioMath {
         }
     }
 
-    // Anti-alias before decimation to the 16 kHz HuBERT input.
-    static float[] downsample(short[] block) {
+    // All mobile inference uses the same 48 kHz input and 16 kHz HuBERT rate.
+    private static final double[] TAPS = makeFilter();
+    private static double[] makeFilter() {
         double[] taps = new double[49];
         double sum=0;
         for (int i=-24;i<=24;i++) {
@@ -48,14 +49,18 @@ final class AudioMath {
             taps[i+24]=h*(.54+.46*Math.cos(i*Math.PI/24));
             sum+=taps[i+24];
         }
+        for(int i=0;i<taps.length;i++)taps[i]/=sum*32768.0;
+        return taps;
+    }
+    static float[] downsample(short[] block) {
         float[] out=new float[block.length/3];
         for(int i=0;i<out.length;i++) {
             double v=0;
-            for(int j=0;j<taps.length;j++) {
+            for(int j=0;j<TAPS.length;j++) {
                 int k=i*3+j-24;
-                if(k>=0 && k<block.length) v+=block[k]*taps[j];
+                if(k>=0 && k<block.length) v+=block[k]*TAPS[j];
             }
-            out[i]=(float)(v/(sum*32768.0));
+            out[i]=(float)v;
         }
         return out;
     }

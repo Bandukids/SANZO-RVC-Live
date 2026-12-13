@@ -40,8 +40,11 @@ public class PreviewTest {
             until(screen,"document.body.scrollWidth<=innerWidth && state.mode==='idle'");
             js(screen,"document.querySelector('[data-id=rvc]').click()");
             until(screen,"$('monitor').disabled && $('play').disabled && !$('import').disabled");
+            until(screen,"!$('quick').hidden && !$('wav').disabled && document.body.scrollWidth<=innerWidth");
+            js(screen,"document.querySelector('#quick button').click()");
+            until(screen,"$('pitch').value==='8' && $('note').textContent==='+8 半音'");
             js(screen,"document.querySelector('[data-id=deep]').click()");
-            until(screen,"$('pitch').value==='-4' && !$('record').disabled");
+            until(screen,"$('quick').hidden && $('pitch').value==='-4' && !$('record').disabled");
             // Headless audio devices may deliver a whole silent clip between two polls.
             // Observe all native updates, including the initial record state and final result.
             js(screen,"window.sawRecord=false; window.finishedByUI=false;"+

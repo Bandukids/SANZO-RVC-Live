@@ -1,4 +1,4 @@
-"""Turn one trusted RVC v2 48 kHz voice and HuBERT into one mobile ONNX graph."""
+"""Export a trusted pitch-guided RVC voice and HuBERT with 48 kHz mobile output."""
 import argparse
 import os
 import sys
@@ -17,13 +17,21 @@ class AndroidVoice(torch.nn.Module):
         super().__init__()
         self.encoder = model.encoder.cpu().float().eval()
         self.gen = model.gen.cpu().float().eval()
+        self.v1 = model.v1
+        self.rate = model.sr
         self.register_buffer("length", torch.tensor([100]))
         self.register_buffer("speaker", torch.tensor([0]))
 
     def forward(self, wave, pitch, hz):
-        feats = self.encoder(wave).last_hidden_state.repeat_interleave(2, dim=1)
+        feats = self.encoder(wave).last_hidden_state
+        if self.v1:
+            feats = self.encoder.final_proj(feats)
+        feats = feats.repeat_interleave(2, dim=1)
         padded = torch.cat((feats, feats[:, -1:].expand(-1, 2, -1)), 1)
-        return self.gen.infer(padded, self.length, pitch, hz, self.speaker)[0][:, 0]
+        audio = self.gen.infer(padded, self.length, pitch, hz, self.speaker)[0]
+        if self.rate != 48000:
+            audio = torch.nn.functional.interpolate(audio,size=48000,mode='linear',align_corners=False)
+        return audio[:, 0]
 
 
 def check(path):
@@ -44,14 +52,17 @@ def check(path):
 def export(voice, output):
     if not v.HUB.is_file() or v.digest(v.HUB) != v.FILES[v.HUB][1]:
         raise ValueError('请先运行电脑端一键配置，准备匹配的 HuBERT。')
-    if voice == v.DEMO and v.digest(voice) != v.FILES[v.DEMO][1]:
-        raise ValueError('示例音色校验失败')
+    if voice in v.FILES and v.digest(voice) != v.FILES[voice][1]:
+        raise ValueError('内置音色校验失败')
+    if voice in v.PACK_FILES:
+        v.PACK_FILES[voice].verify(voice)
     if output.exists() or output.suffix.lower() != '.onnx':
         raise ValueError('请选择尚不存在的 .onnx 文件名。')
     torch.set_num_threads(4)
-    model = v.RVC(voice, print)
-    if model.v1 or not model.has_pitch or model.sr != 48000:
-        raise ValueError('目前仅支持 RVC v2，48 kHz，带 F0 的音色。')
+    # The phone supplies its own pitch input. RMVPE is not part of the graph.
+    model = v.RVC(voice, print, method='自相关')
+    if not model.has_pitch or model.sr not in (32000,40000,48000):
+        raise ValueError('请选择带 F0 的 RVC v1 或 v2 音色，支持 32、40、48 kHz。')
     wrapper = AndroidVoice(model).eval()
     x = (.15*np.sin(2*np.pi*180*np.arange(16000)/16000)).astype('f')
     args = tuple(torch.from_numpy(a[None]) for a in (x, *v.f0_track(x,100,0)))
@@ -79,8 +90,8 @@ def choose():
     window.withdraw()
     try:
         source = filedialog.askopenfilename(
-            title="选择已授权的 RVC v2 48 kHz 音色", initialdir=str(v.ASSETS),
-            filetypes=[("RVC 模型", "*.pth")])
+            title="选择已授权且带 F0 的 RVC v1 或 v2 音色", initialdir=str(v.ASSETS),
+            filetypes=[("RVC 模型", "*.pth *.pt")])
         if not source:
             return
         voice = Path(source).resolve()

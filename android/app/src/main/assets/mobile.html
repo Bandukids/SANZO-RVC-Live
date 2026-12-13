@@ -39,6 +39,12 @@ h2{font-size:16px;margin:0}.tiny{font-size:12px;color:var(--blue)}
 input{min-width:30px;width:100%;margin:0;appearance:none;height:48px;background:linear-gradient(90deg,#417dff,#9ac4ff var(--pos),#ffffff27 var(--pos)) center / 100% 5px no-repeat}
 input::-webkit-slider-thumb{appearance:none;width:23px;height:23px;background:linear-gradient(130deg,white,#86b3fe);border:1px solid #fff;border-radius:50%;box-shadow:0 1px 12px #176bff99}
 #clip{font-variant-numeric:tabular-nums;color:#ffba8f}
+#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 6px #0b193a}
+#quick{margin:2px 0 6px;gap:6px}
+#quick button{flex:1;min-height:38px;padding:0 2px;font-size:12px;white-space:nowrap}
+#clipActions button{font-size:13px;padding:0 8px}
+#clipActions #clear{padding:0}
+#msg{max-height:64px;overflow:auto}
 #modelInfo{color:#b5c8ed}#remove{color:#ffb9b2}
 footer.glass{position:fixed;z-index:4;bottom:0;left:50%;transform:translateX(-50%);width:min(96%,640px);margin-bottom:7px;padding:13px;background:linear-gradient(119deg,#1b3455ed,#101d34f5 60%,#352a29ee)}
 #track{height:5px;overflow:hidden;background:#ffffff17;border-radius:12px}
@@ -64,13 +70,14 @@ dialog button{width:100%;margin-top:9px}
 </div>
 <section class="glass">
 <div class="spread"><h2>声音调节</h2><button id="reset">重置</button></div>
+<div class="row" id="quick" hidden><button data-shift="8">男转女 +8</button><button data-shift="0">原调</button><button data-shift="-8">女转男 −8</button></div>
 <div class="slider"><label for="pitch">音高</label><input type="range" id="pitch" min="-12" max="12" value="4"><output id="note"></output></div>
 <div class="slider"><label for="gain">音量</label><input type="range" id="gain" min="0" max="150" value="90"><output id="volume"></output></div>
 </section>
 <section class="glass">
 <div class="spread"><h2>我的录音</h2><span id="clip">0.0 / 30 秒</span></div>
-<p id="tip">录音只保留在内存中。录好后可反复切换音色。</p>
-<div class="spread"><button id="clear" disabled>清空</button><button id="save" disabled>导出 WAV ↗</button></div>
+<p id="tip">可录音或导入 0.5 至 30 秒的 WAV，音频仅保留在内存中。</p>
+<div class="spread" id="clipActions"><button id="clear" disabled>清空</button><button id="wav">导入 WAV</button><button id="save" disabled>导出 WAV ↗</button></div>
 </section>
 <section class="glass">
 <div class="spread"><h2>RVC 音色</h2><span class="tiny">本地推理</span></div>
@@ -84,9 +91,9 @@ dialog button{width:100%;margin-top:9px}
 </footer>
 <dialog id="help"><h2>如何用手机变声</h2>
 <p>1. 选择音色，点击录音，允许使用麦克风。说完后点完成，最长 30 秒。切换音色再试听，可用同一段话进行对比。</p>
-<p>2. 导出 WAV 保存变声后的音频。新录音会替换旧录音，退出应用会清空未保存的内容。</p>
+<p>2. 也可以导入 0.5 至 30 秒的 16 位 PCM WAV，支持单声道或双声道，采样率 8–48 kHz。录音或导入成功会替换上一段。导出 WAV 保存变声结果。</p>
 <p>3. 实时监听请连接耳机，优先使用有线耳机。RVC 需要本机算力，延迟较高，卡顿时可先录音再处理。</p>
-<p>4. RVC 仅接受用本项目导出的 v2 48 kHz 模型。导入时会在本机检查新模型，成功后替换之前的副本。只使用可信、获授权的声音。</p>
+<p>4. RVC 需要用本项目在电脑上把带 F0 的 v1 或 v2 音色转成 ONNX。导入时会在本机检查新模型，成功后替换之前的副本。只使用可信、获授权的声音。</p>
 <p>本应用不会接管其他应用的麦克风。手机 YY 通话不能直接使用这里的变声输出。</p><button class="hot" id="close">知道了</button></dialog>
 <script>
 const $=id=>document.getElementById(id), tabs=Array.from(document.querySelectorAll('nav button'))
@@ -99,18 +106,24 @@ function sliders(){
  }
  $('note').textContent=(+$('pitch').value>0?'+':'')+$('pitch').value+' 半音'
  $('volume').textContent=$('gain').value+'%'
+ for(const b of document.querySelectorAll('#quick button'))b.setAttribute('aria-pressed',b.dataset.shift===$('pitch').value)
 }
 function update(d){
+ const old=state
  state=d
+ if(old.level!==d.level)requestWave()
+ $('level').style.width=(d.level||d.progress)+'%'
+ $('clip').textContent=d.mode==='record'?(d.progress*.3).toFixed(1)+' / 30 秒':d.seconds.toFixed(1)+' / 30 秒'
+ if(d!==old&&d.mode===old.mode&&d.model===old.model&&d.seconds===old.seconds&&d.text===old.text)return
  const busy=d.mode!=='idle',missing=preset==='rvc'&&!d.model
- $('badge').textContent=({idle:'本机待机',play:'试听中',record:'正在录音',monitor:'耳机监听',import:'检查音色',remove:'移除中',save:'正在导出'})[d.mode]
+ $('badge').textContent=({idle:'本机待机',play:'试听中',record:'正在录音',monitor:'耳机监听',import:'检查音色',remove:'移除中',save:'正在导出',wav:'导入音频'})[d.mode]
  $('badge').classList.toggle('on',busy)
  $('msg').textContent=missing&&!busy&&d.text==='先录一段话，再切换音色试听。'?'请先导入 RVC 音色，或使用本地效果。':d.text
  $('voice').textContent=d.model||'尚未导入'
- $('clip').textContent=d.mode==='record'?(d.progress*.3).toFixed(1)+' / 30 秒':d.seconds.toFixed(1)+' / 30 秒'
- $('tip').textContent=d.seconds?'录音已就绪。切换音色可对比，重新录音将替换本段。':'录音只保留在内存中。录好后可反复切换音色。'
- $('level').style.width=(d.level||d.progress)+'%'
- for(const el of [...tabs,$('pitch'),$('gain'),$('reset'),$('import'),$('remove')])el.disabled=busy
+ $('tip').textContent=d.seconds?'音频已就绪。可切换音色对比，录音或导入会替换本段。':'可录音或导入 0.5 至 30 秒的 WAV，音频仅保留在内存中。'
+ $('quick').hidden=preset!=='rvc'
+ if(preset==='rvc')$('title').textContent=d.model?d.model.replace(/\.onnx$/i,''):'RVC'
+ for(const el of [...tabs,...document.querySelectorAll('#quick button'),$('pitch'),$('gain'),$('reset'),$('import'),$('remove'),$('wav')])el.disabled=busy
  $('pitch').disabled=busy||preset==='raw'
  $('remove').hidden=!d.model
  $('save').disabled=busy||missing||!d.seconds
@@ -125,7 +138,8 @@ function update(d){
 }
 window.update=update
 function send(cmd){window.Sanzo.send(cmd,preset,+$('pitch').value,+$('gain').value)}
-for(const cmd of ['record','monitor','play','save','clear','import','stop','remove'])$(cmd).onclick=()=>send(cmd)
+for(const cmd of ['record','monitor','play','save','clear','import','stop','remove','wav'])$(cmd).onclick=()=>send(cmd)
+for(const b of document.querySelectorAll('#quick button'))b.onclick=()=>{$('pitch').value=b.dataset.shift;sliders()}
 for(const tab of tabs)tab.onclick=()=>{
  preset=tab.dataset.id
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)))
@@ -141,10 +155,14 @@ $('about').onclick=()=>$('help').showModal()
 $('close').onclick=()=>$('help').close()
 sliders()
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-let last=-1000
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let last=-1000,frame=0
+function requestWave(){if(!frame&&!document.hidden)frame=requestAnimationFrame(wave)}
 function wave(t){
- requestAnimationFrame(wave)
- if(document.hidden||t-last<(state.level?60:150))return
+ frame=0
+ if(document.hidden)return
+ const animate=state.level>0&&!reduceMotion.matches
+ if(animate){requestWave();if(t-last<60)return}
  last=t
  const w=canvas.clientWidth,h=canvas.clientHeight
  if(canvas.width!==2*w||canvas.height!==2*h){canvas.width=2*w;canvas.height=2*h}
@@ -152,7 +170,7 @@ function wave(t){
  const g=ctx.createLinearGradient(0,0,w,0)
  ;['#1856c9','#438dff','#c4e6ff','#ff925b','#ff6124'].forEach((c,i)=>g.addColorStop(i/4,c))
  ctx.strokeStyle=g;ctx.globalCompositeOperation='lighter'
- const a=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/2000
+ const a=animate?t/2000:0
  for(let j=0;j<28;j++){
   ctx.globalAlpha=.075+.49*Math.pow(Math.cos(j*.22),16);ctx.beginPath()
   for(let x=0;x<=w+3;x+=3){
@@ -162,5 +180,7 @@ function wave(t){
   ctx.stroke()
  }
 }
-requestAnimationFrame(wave)
+window.addEventListener('resize',requestWave)
+document.addEventListener('visibilitychange',requestWave)
+requestWave()
 </script></body></html>
